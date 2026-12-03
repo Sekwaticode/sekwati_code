@@ -5,6 +5,13 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { formText, getClientProfile } from "@/lib/auth";
 import { REQUEST_TYPES, UUID_RE, type RequestType } from "@/lib/portal/types";
+import {
+  emailClientComment,
+  emailClientUpload,
+  emailContractAccepted,
+  emailMilestoneResponse,
+  emailNewRequest,
+} from "@/lib/email/events";
 
 export type FormState = { error?: string; ok?: string };
 
@@ -30,6 +37,7 @@ export async function respondToMilestone(
     p_feedback: feedback ?? "",
   });
   if (error) return { error: error.message };
+  await emailMilestoneResponse(milestoneId, approve, approve ? null : feedback);
 
   revalidatePath(`/portal/projects/${projectId}`);
   revalidatePath("/portal");
@@ -61,6 +69,7 @@ export async function createRequest(_prev: FormState, formData: FormData): Promi
     .select("id")
     .single();
   if (error) return { error: `Could not send: ${error.message}` };
+  await emailNewRequest(data.id);
 
   revalidatePath("/portal", "layout");
   revalidatePath("/admin", "layout");
@@ -74,6 +83,7 @@ export async function clientReply(requestId: string, _prev: FormState, formData:
 
   const { error } = await supabase.from("request_comments").insert({ request_id: requestId, body });
   if (error) return { error: `Could not send: ${error.message}` };
+  await emailClientComment(requestId, body);
 
   revalidatePath(`/portal/requests/${requestId}`);
   revalidatePath(`/admin/requests/${requestId}`);
@@ -101,11 +111,22 @@ export async function acceptContract(contractId: string, _prev: FormState, formD
     p_user_agent: userAgent,
   });
   if (error) return { error: error.message };
+  await emailContractAccepted(contractId);
 
   revalidatePath(`/portal/contracts/${contractId}`);
   revalidatePath("/portal");
   revalidatePath("/admin", "layout");
   return { ok: "Contract accepted." };
+}
+
+/** Called once after a client finishes uploading files, so staff get one email per batch. */
+export async function notifyUploads(projectId: string, fileNames: string[]) {
+  const { supabase } = await requireClient();
+  if (!UUID_RE.test(projectId) || fileNames.length === 0) return;
+  // Confirms the client can see this project (database rules return nothing otherwise)
+  const { data } = await supabase.from("projects").select("id").eq("id", projectId).maybeSingle();
+  if (!data) return;
+  await emailClientUpload(projectId, fileNames.map((n) => String(n).slice(0, 200)).slice(0, 50));
 }
 
 export async function changePassword(_prev: FormState, formData: FormData): Promise<FormState> {

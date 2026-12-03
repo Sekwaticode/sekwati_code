@@ -1,191 +1,88 @@
-"use client";
-import CheckIcon from "@/assets/check.svg";
-import { twMerge } from "tailwind-merge";
-import { motion } from "framer-motion";
+import { Briefcase, CalendarCheck, ShoppingCart } from "lucide-react";
 
-const pricingTiers = [
+import PricingTable from "@/components/ui/pricing";
+import type { PricingColumnProps } from "@/components/ui/pricing-utils/pricing-column";
 
+const enquire = {
+  label: "Enquire Now",
+  href: "/contact",
+  scrollTo: "#Contact", // scrolls to the contact form when it's on the page
+};
+
+const pricingPlans: PricingColumnProps[] = [
   {
-    title: "Enterprise Website",
-    monthlyPrice: 5000,
-    buttonText: "Enquire Now!",
-    premium: false,
-    inverse: true,
+    name: "Enterprise Website",
+    icon: <Briefcase className="size-4" />,
+    description:
+      "A professional multi-page website with the branding your business needs to look credible.",
+    price: 5000,
+    priceNote: "Once-off project fee. Start with a deposit held safely in escrow.",
+    cta: { ...enquire, variant: "glow" },
     features: [
-      "Home",
-      "About",
-      "Products/Services",
-      "Testimonials",
-      "Whatsapp Button",
-      "Google Frame",
-      "Domain with Business Emails",
-      "Basic SEO",
+      "Home, About, Products/Services & Testimonials pages",
       "Multi-page design",
-      "Business Card",
-      "Email Signature",
+      "WhatsApp button",
+      "Google Maps frame",
+      "Domain with business emails",
+      "Basic SEO",
+      "Business card",
+      "Email signature",
       "Letterhead",
-      "Invoice Design",
+      "Invoice design",
     ],
+    variant: "default",
   },
   {
-    title: "E-Commerce Site",
-    monthlyPrice: 10000,
-    buttonText: "Enquire Now!",
-    premium: false,
-    inverse: false,
+    name: "E-Commerce Site",
+    icon: <ShoppingCart className="size-4" />,
+    description:
+      "Sell online with a full store, secure admin area and content you can manage yourself.",
+    price: 10000,
+    priceNote: "Once-off project fee. Paid per approved milestone through escrow.",
+    cta: { ...enquire, variant: "glow" },
+    featuresTitle: "Everything in Enterprise Website, plus:",
     features: [
-      "Home",
-      "About",
-      "Products/Services",
-      "Testimonials",
-      "Filter and Search Features",
-      "Shopping Cart",
-      "Order Tracking",
-      "Whatsapp Button",
-      "Google Frame",
-      "Domain with Business Emails",
-      "Basic SEO",
-      "Multi-page design",
-      "Admin Panel with Secured Login",
-      "Content Management System",
-      "Business Card",
-      "Email Signature",
-      "Letterhead",
-      "Invoice Design",
+      "Filter and search features",
+      "Shopping cart",
+      "Payment integration",
+      "Order tracking",
+      "Admin panel with secured login",
+      "Content management system",
+
     ],
+    variant: "glow",
   },
   {
-    title: "Booking Website",
-    monthlyPrice: 20000,
-    buttonText: "Enquire Now!",
-    premium: true,
-    inverse: true,
+    name: "Booking Website",
+    icon: <CalendarCheck className="size-4" />,
+    description:
+      "Let clients book appointments online, with automatic notifications for you and them.",
+    price: 20000,
+    promotionText: "Premium",
+    priceNote: "Once-off project fee. Paid per approved milestone through escrow.",
+    cta: { ...enquire, variant: "default" },
+    featuresTitle: "Everything in Enterprise Website, plus:",
     features: [
-      "Home",
-      "About",
-      "Products/Services",
-      "Testimonials",
-      "Filter and Search Features",
-      "Whatsapp Button",
-      "Google Frame",
-      "Domain with Business Emails",
-      "Basic SEO",
-      "Multi-page design",
-      "Admin Panel with Secured Login",
-      "Content Management System",
-      "Business Card",
-      "Email Signature",
-      "Letterhead",
-      "Invoice Design",
-      "Appointment Booking Calender",
-      "Email notifications for both clients and providers",
-      "Optional Mobile App (+R10,000)",
+      "Appointment booking calendar",
+      "Email notifications for clients and providers",
+      "Filter and search features",
+      "Admin panel with secured login",
+      "Content management system",
+      "Optional mobile app (+R10,000)",
     ],
+    variant: "glow-brand",
   },
 ];
 
 export const Pricing = () => {
   return (
-    <section className="py-24"
-    id="Pricing"
-    >
-      <div className="container">
-        <div className="section-heading">
-          <h2 className="section-title">
-            Transparent Pricing, Exceptional Value
-          </h2>
-          <p className="section-description mt-5">
-            Our pricing is designed to suit businesses of all sizes, offering
-            flexible options without compromising on quality. Whether you are
-            starting with a simple landing page or require a feature-rich
-            solution, we ensure you get exceptional value tailored to your
-            needs. At Sekwati-Code, transparency is key—no hidden fees, just
-            straightforward, competitive rates.
-          </p>
-        </div>
-        <div className="flex flex-col gap-6 items-center mt-10 lg:flex-row lg:items-end lg:justify-center">
-          {pricingTiers.map(
-            ({
-              title,
-              monthlyPrice,
-              buttonText,
-              premium,
-              inverse,
-              features,
-            }) => (
-              <div
-              key={title}
-                className={twMerge(
-                  "card",
-                  inverse === true && "border-black bg-black text-white"
-                )}
-              >
-                <div className="flex justify-between">
-                  <h3
-                    className={twMerge(
-                      "text-lg font-bold text-black/50",
-                      inverse === true && "text-white/60"
-                    )}
-                  >
-                    {title}
-                  </h3>
-                  {premium === true && (
-                    <div className="inline-flex text-sm px-4 py-1.5 rounded-xl border border-white/20">
-                      <motion.span
-                        animate={{
-                          backgroundPositionX: "100%",
-                        }}
-                        transition={{
-                          duration: 1,
-                          repeat: Infinity,
-                          ease: "linear",
-                          repeatType: "loop",
-                        }}
-                        className="bg-[linear-gradient(to_right,#DD7DDF,#E1CD86,#BBCB92,#71C2EF,#3BFFFF,#DD7DDF,#E1CD86,#BBCB92,#71C2EF,#3BFFFF,#DD7DDF)] [background-size:200%] text-transparent bg-clip-text font-medium"
-                      >
-                        premium
-                      </motion.span>
-                    </div>
-                  )}
-                </div>
-                <div className="flex items-baseline gap-1 mt-[30px]">
-                  <span className="text-4xl font-bold tracking-tighter leading-none">
-                    R{monthlyPrice.toLocaleString("en-US")}
-                  </span>
-                  {/* <span className="tracking-tight font-bold text-black/50">
-                    /month
-                  </span> */}
-                </div>
-                <a
-                  className={twMerge(
-                    "btn btn-primary w-full mt-[30px]",
-                    inverse === true && "bg-white text-black"
-                  )}
-                  href="/contact"
-                  onClick={(e) => {
-                    const target = document.querySelector("#Contact");
-                    if (target) {
-                      e.preventDefault();
-                      target.scrollIntoView({ behavior: "smooth" });
-                    }
-                  }}
-                
-                >
-                  {buttonText}
-                </a>
-                <ul className="flex flex-col gap-5 mt-8">
-                  {features.map((feature) => (
-                    <li key={feature} className="text-sm flex items-center gap-4">
-                      <CheckIcon className="h-6 w-6" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )
-          )}
-        </div>
-      </div>
-    </section>
+    <PricingTable
+      id="Pricing"
+      className="theme-dark"
+      title="Transparent Pricing, Exceptional Value"
+      description="Flexible packages for businesses of every size. No hidden fees: you fund a deposit into escrow and only pay for milestones you approve."
+      plans={pricingPlans}
+      footnote="Need something custom? Every project starts with a free discovery call, and we'll quote your exact scope."
+    />
   );
 };

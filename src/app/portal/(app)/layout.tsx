@@ -41,6 +41,9 @@ export default async function PortalLayout({ children }: { children: React.React
                 <Link href="/portal/requests" className="text-neutral-600 hover:text-neutral-900">
                   Requests
                 </Link>
+                <Link href="/portal/billing" className="text-neutral-600 hover:text-neutral-900">
+                  Billing
+                </Link>
                 <Link href="/portal/account" className="text-neutral-600 hover:text-neutral-900">
                   Account
                 </Link>

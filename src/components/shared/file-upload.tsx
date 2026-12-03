@@ -4,13 +4,14 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/browser";
 import { recordDocument } from "@/app/files/actions";
+import { notifyUploads } from "@/app/portal/(app)/actions";
 import { Button } from "@/components/ui/button";
 import { selectClass } from "@/components/admin/styles";
 import { DOCUMENT_CATEGORIES, humanize } from "@/lib/portal/types";
 
 const MAX_BYTES = 50 * 1024 * 1024;
 
-export function FileUpload({ projectId }: { projectId: string }) {
+export function FileUpload({ projectId, notifyStaff = false }: { projectId: string; notifyStaff?: boolean }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [category, setCategory] = useState<string>("content");
@@ -27,6 +28,7 @@ export function FileUpload({ projectId }: { projectId: string }) {
     setMessage(null);
     const supabase = createClient();
     const failed: string[] = [];
+    const uploaded: string[] = [];
 
     for (const file of files) {
       if (file.size > MAX_BYTES) {
@@ -51,7 +53,10 @@ export function FileUpload({ projectId }: { projectId: string }) {
         category,
       });
       if (result.error) failed.push(`${file.name} (${result.error})`);
+      else uploaded.push(file.name);
     }
+
+    if (notifyStaff && uploaded.length > 0) await notifyUploads(projectId, uploaded).catch(() => {});
 
     setBusy(false);
     if (inputRef.current) inputRef.current.value = "";

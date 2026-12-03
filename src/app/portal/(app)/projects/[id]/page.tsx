@@ -106,7 +106,7 @@ export default async function PortalProjectPage({ params }: { params: { id: stri
             Upload your text, images, logo and anything else we need for the site.
           </p>
           <div className="mt-4">
-            <FileUpload projectId={project.id} />
+            <FileUpload projectId={project.id} notifyStaff />
           </div>
           <div className="mt-4">
             <DocumentList documents={documents} viewer="client" />

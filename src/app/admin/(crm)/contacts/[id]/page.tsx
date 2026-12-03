@@ -11,6 +11,12 @@ import { createPortalLogin, removePortalLogin, resetPortalPassword } from "../po
 import { CreateLoginForm, ResetPasswordButton } from "@/components/admin/portal-access";
 import { Pill } from "@/components/shared/badges";
 import { formatDay, type Project } from "@/lib/portal/types";
+import { Input } from "@/components/ui/input";
+import { SubmitButton } from "@/components/admin/submit-button";
+import { ActionForm } from "@/components/shared/action-form";
+import { FollowUpList, type FollowUpRow } from "@/components/admin/follow-ups";
+import { addFollowUp } from "../../pipeline/actions";
+import { STATUS_LABELS, addDaysISO, isOverdue, todayISO, type BillingDoc } from "@/lib/billing/types";
 
 export default async function ContactPage({ params }: { params: { id: string } }) {
   const supabase = createClient();
@@ -25,7 +31,13 @@ export default async function ContactPage({ params }: { params: { id: string } }
     .order("created_at", { ascending: false });
   const activities = (activityData ?? []) as Activity[];
 
-  const [{ data: projectData }, { data: loginData }, { count: contractCount }] = await Promise.all([
+  const [
+    { data: projectData },
+    { data: loginData },
+    { count: contractCount },
+    { data: followData },
+    { data: billingData },
+  ] = await Promise.all([
     supabase
       .from("projects")
       .select("id, name, status, due_date")
@@ -33,9 +45,21 @@ export default async function ContactPage({ params }: { params: { id: string } }
       .order("created_at", { ascending: false }),
     supabase.from("client_users").select("user_id, email, created_at").eq("contact_id", contact.id),
     supabase.from("contracts").select("id", { count: "exact", head: true }).eq("contact_id", contact.id),
+    supabase.from("follow_ups").select("id, contact_id, due_at, note").eq("contact_id", contact.id).is("done_at", null).order("due_at"),
+    supabase
+      .from("billing_docs")
+      .select("id, kind, number, status, total, balance, due_date")
+      .eq("contact_id", contact.id)
+      .order("created_at", { ascending: false }),
   ]);
   const projects = (projectData ?? []) as Pick<Project, "id" | "name" | "status" | "due_date">[];
   const logins = (loginData ?? []) as { user_id: string; email: string | null; created_at: string }[];
+  const followUps = (followData ?? []) as FollowUpRow[];
+  const billing = (billingData ?? []) as Pick<BillingDoc, "id" | "kind" | "number" | "status" | "total" | "balance" | "due_date">[];
+  const owed = billing
+    .filter((b) => b.kind === "invoice" && (b.status === "sent" || b.status === "partially_paid"))
+    .reduce((s, b) => s + Number(b.balance), 0);
+  const canDelete = projects.length === 0 && !contractCount && billing.length === 0;
 
   const whatsappNumber = contact.phone?.replace(/\D/g, "").replace(/^0/, "27");
 
@@ -65,11 +89,14 @@ export default async function ContactPage({ params }: { params: { id: string } }
           <Button variant="outline" size="sm" asChild>
             <Link href={`/admin/contacts/${contact.id}/edit`}>Edit</Link>
           </Button>
-          {projects.length === 0 && !contractCount ? (
+          {canDelete ? (
             <DeleteButton action={deleteContact.bind(null, contact.id)} name={contact.name} />
           ) : (
-            <span className="self-center text-xs text-neutral-400" title="Delete their projects and contracts first">
-              Has projects/contracts
+            <span
+              className="self-center text-xs text-neutral-400"
+              title="Contacts with projects, contracts, quotes or invoices can't be deleted"
+            >
+              Can&apos;t delete (has records)
             </span>
           )}
         </div>
@@ -144,6 +171,70 @@ export default async function ContactPage({ params }: { params: { id: string } }
               </li>
             ))}
             {projects.length === 0 && <li className="py-2 text-sm text-neutral-500">No projects yet.</li>}
+          </ul>
+        </section>
+
+        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+          <h2 className="font-medium">Follow-ups</h2>
+          <div className="mt-3">
+            <FollowUpList items={followUps} />
+          </div>
+          <ActionForm
+            action={addFollowUp.bind(null, contact.id)}
+            resetOnSuccess
+            className="mt-4 flex flex-wrap items-end gap-2 rounded-lg bg-neutral-50 p-3"
+          >
+            <label className="space-y-1 text-xs text-neutral-600">
+              <span className="block">Date</span>
+              <Input name="date" type="date" required defaultValue={addDaysISO(todayISO(), 2)} className="h-9 bg-white" />
+            </label>
+            <label className="space-y-1 text-xs text-neutral-600">
+              <span className="block">Time</span>
+              <Input name="time" type="time" defaultValue="09:00" className="h-9 w-28 bg-white" />
+            </label>
+            <label className="min-w-[180px] flex-1 space-y-1 text-xs text-neutral-600">
+              <span className="block">What to do</span>
+              <Input name="note" placeholder="e.g. Call about the quote" className="h-9 bg-white" />
+            </label>
+            <SubmitButton size="sm" pendingText="Adding…" className="h-9">
+              Add follow-up
+            </SubmitButton>
+          </ActionForm>
+        </section>
+
+        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="font-medium">Quotes & invoices</h2>
+              {owed > 0 && (
+                <p className="text-sm text-red-700">
+                  Owes <span className="font-semibold tabular-nums">{formatMoney(owed)}</span>
+                </p>
+              )}
+            </div>
+            <div className="flex gap-2">
+              <Button variant="outline" size="sm" asChild>
+                <Link href={`/admin/billing/new?kind=quote&contact=${contact.id}`}>New quote</Link>
+              </Button>
+              <Button variant="outline" size="sm" asChild>
+                <Link href={`/admin/billing/new?kind=invoice&contact=${contact.id}`}>New invoice</Link>
+              </Button>
+            </div>
+          </div>
+          <ul className="mt-3 divide-y divide-neutral-100">
+            {billing.map((b) => (
+              <li key={b.id} className="flex items-center justify-between gap-3 py-2 text-sm">
+                <Link href={`/admin/billing/${b.id}`} className="font-mono hover:underline">
+                  {b.number}
+                </Link>
+                <span className="flex items-center gap-3">
+                  <span className="tabular-nums text-neutral-600">{formatMoney(Number(b.total))}</span>
+                  <Pill value={b.status} labels={STATUS_LABELS} />
+                  {isOverdue(b) && <Pill value="urgent" labels={{ urgent: "Overdue" }} />}
+                </span>
+              </li>
+            ))}
+            {billing.length === 0 && <li className="py-2 text-sm text-neutral-500">None yet.</li>}
           </ul>
         </section>
 

@@ -18,10 +18,12 @@ export function ProjectForm({
   contacts,
   defaultContactId,
   cancelHref,
+  templates,
 }: {
   action: (prev: State, formData: FormData) => Promise<State>;
   project?: Project;
   contacts?: { id: string; name: string; company: string | null; kind: string }[];
+  templates?: { id: string; name: string }[];
   defaultContactId?: string;
   cancelHref: string;
 }) {
@@ -81,11 +83,26 @@ export function ProjectForm({
         <Label htmlFor="description">Description (visible to the client)</Label>
         <Textarea id="description" name="description" rows={4} defaultValue={project?.description ?? ""} />
       </div>
-      {!project && (
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" name="default_milestones" defaultChecked className="h-4 w-4" />
-          Add standard website milestones (Discovery, Design, Development, Review, Launch)
-        </label>
+      {!project && templates && (
+        <div className="space-y-1.5">
+          <Label htmlFor="template_id">Start from template</Label>
+          <select
+            id="template_id"
+            name="template_id"
+            className={selectClass}
+            defaultValue={templates[0]?.id ?? ""}
+          >
+            <option value="">No template (empty project)</option>
+            {templates.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.name}
+              </option>
+            ))}
+          </select>
+          <p className="text-xs text-neutral-500">
+            Adds the template&apos;s milestones and tasks, with due dates counted from the start date (or today).
+          </p>
+        </div>
       )}
 
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}

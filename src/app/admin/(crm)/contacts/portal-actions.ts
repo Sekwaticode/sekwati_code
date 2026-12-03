@@ -4,9 +4,9 @@ import { randomBytes } from "crypto";
 import { revalidatePath } from "next/cache";
 import { requireStaff, formText } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { emailPortalLogin } from "@/lib/email/events";
 
-export type PortalState = { error?: string; email?: string; password?: string };
-
+export type PortalState = { error?: string; email?: string; password?: string; emailed?: boolean };
 const NO_SECRET =
   "Client logins need the SUPABASE_SECRET_KEY environment variable. See the README, \"Client portal setup\".";
 
@@ -68,8 +68,10 @@ export async function createPortalLogin(
     .from("activities")
     .insert({ contact_id: contactId, type: "note", body: `Client portal login created for ${email}.` });
 
+  const emailed = formData.get("send_email") === "on" ? await emailPortalLogin(contactId, email, password) : false;
+
   revalidatePath(`/admin/contacts/${contactId}`);
-  return { email, password };
+  return { email, password, emailed };
 }
 
 export async function resetPortalPassword(

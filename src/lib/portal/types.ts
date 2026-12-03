@@ -25,14 +25,6 @@ export type RequestPriority = (typeof REQUEST_PRIORITIES)[number];
 export const CONTRACT_STATUSES = ["draft", "sent", "accepted"] as const;
 export type ContractStatus = (typeof CONTRACT_STATUSES)[number];
 
-export const DEFAULT_MILESTONES = [
-  { title: "Discovery & content", description: "Agree on goals, pages and gather your text, images and logo." },
-  { title: "Design", description: "Layout and look of the site for your approval." },
-  { title: "Development", description: "Building the site and connecting forms, payments and integrations." },
-  { title: "Review & revisions", description: "You review the full site and we make agreed changes." },
-  { title: "Launch", description: "Domain, hosting and go-live." },
-];
-
 export type Project = {
   id: string;
   contact_id: string;

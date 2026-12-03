@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireStaff, formText } from "@/lib/auth";
 import { UUID_RE } from "@/lib/portal/types";
+import { emailContractSent } from "@/lib/email/events";
 
 export type FormState = { error?: string };
 
@@ -64,6 +65,7 @@ export async function sendContract(id: string) {
     .eq("id", id)
     .eq("status", "draft");
   if (error) throw new Error(error.message);
+  await emailContractSent(id);
   revalidatePath("/admin", "layout");
   revalidatePath("/portal", "layout");
 }

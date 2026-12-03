@@ -3,8 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireStaff, formDate, formText } from "@/lib/auth";
+import { applyTemplate } from "@/lib/projects/apply-template";
+import { emailMilestoneReady } from "@/lib/email/events";
 import {
-  DEFAULT_MILESTONES,
   MILESTONE_STATUSES,
   PROJECT_STATUSES,
   UUID_RE,
@@ -44,10 +45,9 @@ export async function createProject(_prev: FormState, formData: FormData): Promi
     .single();
   if (error) return { error: `Could not save: ${error.message}` };
 
-  if (formData.get("default_milestones") === "on") {
-    await supabase.from("milestones").insert(
-      DEFAULT_MILESTONES.map((m, i) => ({ ...m, project_id: data.id, position: i }))
-    );
+  const templateId = String(formData.get("template_id") ?? "");
+  if (UUID_RE.test(templateId)) {
+    await applyTemplate(supabase, data.id, templateId, parsed.data.start_date);
   }
 
   revalidatePath("/admin", "layout");
@@ -119,13 +119,59 @@ export async function setMilestoneStatus(projectId: string, milestoneId: string,
     update.responded_at = null;
     update.responded_by = null;
   }
+  const { data: before } = await supabase.from("milestones").select("status").eq("id", milestoneId).maybeSingle();
   await supabase.from("milestones").update(update).eq("id", milestoneId).eq("project_id", projectId);
+  if (status === "awaiting_approval" && before?.status !== "awaiting_approval") {
+    await emailMilestoneReady(milestoneId);
+  }
   revalidatePath(`/admin/projects/${projectId}`);
 }
 
 export async function deleteMilestone(projectId: string, milestoneId: string) {
   const supabase = await requireStaff();
   await supabase.from("milestones").delete().eq("id", milestoneId).eq("project_id", projectId);
+  revalidatePath(`/admin/projects/${projectId}`);
+}
+
+export async function addTask(projectId: string, milestoneId: string | null, _prev: FormState, formData: FormData): Promise<FormState> {
+  const supabase = await requireStaff();
+  const title = formText(formData, "title", 500);
+  if (!title) return { error: "Write a task first." };
+
+  const { data: last } = await supabase
+    .from("tasks")
+    .select("position")
+    .eq("project_id", projectId)
+    .order("position", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  const { error } = await supabase.from("tasks").insert({
+    project_id: projectId,
+    milestone_id: milestoneId,
+    title,
+    due_date: formDate(formData, "due_date"),
+    position: (last?.position ?? -1) + 1,
+  });
+  if (error) return { error: error.message };
+  revalidatePath(`/admin/projects/${projectId}`);
+  return {};
+}
+
+export async function toggleTask(projectId: string, taskId: string, done: boolean) {
+  const supabase = await requireStaff();
+  await supabase
+    .from("tasks")
+    .update({ done, done_at: done ? new Date().toISOString() : null })
+    .eq("id", taskId)
+    .eq("project_id", projectId);
+  revalidatePath(`/admin/projects/${projectId}`);
+  revalidatePath("/admin/projects");
+}
+
+export async function deleteTask(projectId: string, taskId: string) {
+  const supabase = await requireStaff();
+  await supabase.from("tasks").delete().eq("id", taskId).eq("project_id", projectId);
   revalidatePath(`/admin/projects/${projectId}`);
 }
 

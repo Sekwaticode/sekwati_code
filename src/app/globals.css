@@ -62,5 +62,30 @@
     --border: 0 0% 87%;
     --input: 0 0% 87%;
     --ring: 331 94% 20%;
+    /* Brand accent used by the pricing cards (from the logo gradient) */
+    --brand: 299 61% 68%;
+    --brand-foreground: 299 61% 78%;
+    --shadow: #00000008;
+  }
+
+  /* Dark colour scheme for a single section (e.g. Pricing), so shadcn
+     components inside it read well on black without a site-wide dark mode. */
+  .theme-dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 98%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 0 0% 83%;
+    --shadow: #00000020;
   }
 }

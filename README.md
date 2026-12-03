@@ -28,6 +28,27 @@ The admin area uses [Supabase](https://supabase.com) for login and data.
 
 Only users listed in `staff` can see CRM data. This is enforced by the database itself (row level security), so client logins can't see it.
 
+## Pipeline, billing and templates setup (one time)
+
+1. In SQL Editor, paste and run [`supabase/migrations/0003_business_essentials.sql`](supabase/migrations/0003_business_essentials.sql). It's safe to run again.
+2. In `/admin/settings`, fill in your business details, banking details and VAT status. These appear on every quote and invoice.
+
+What you get:
+- **Pipeline** (`/admin/pipeline`): leads by stage. Drag cards between stages or use the "Move to" menu.
+- **Follow-ups**: add reminders on any contact page. Due and overdue follow-ups show on the Overview.
+- **Billing** (`/admin/billing`): quotes (Q-0001…) and invoices (INV-0001…), numbered automatically. Use "Print / PDF" to download or send a PDF. Sending a quote moves the lead to "Proposal", accepting it moves them to "Won", and an accepted quote turns into an invoice with one click.
+- **Payments**: record payments on an invoice. Status (part paid / paid) and outstanding balances update automatically.
+- **Templates** (`/admin/templates`): reusable milestones and internal tasks. Pick one when creating a project, or save an existing project as a template.
+
+## Automation setup (one time)
+
+1. In SQL Editor, paste and run [`supabase/migrations/0004_automation.sql`](supabase/migrations/0004_automation.sql). It's safe to run again.
+2. **Email:** create a free account at [resend.com](https://resend.com), add and verify your domain (it gives you DNS records to add), and create an API key. Until the domain is verified, Resend only delivers to your own address.
+3. **Environment variables** (in `.env.local` and Netlify): `RESEND_API_KEY`, `EMAIL_FROM` (e.g. `Sekwaticode <hello@yourdomain.co.za>`), `CRON_SECRET` (any long random string) and, locally, `SITE_URL=http://localhost:3000`. See [`.env.example`](.env.example).
+4. Open **Admin → More → Automation & emails**: set where your notifications go, check the setup list is all green, and click **Send test email**.
+
+The daily job ([`netlify/functions/daily-automation.mts`](netlify/functions/daily-automation.mts)) runs at 07:00 SA time on Netlify. It creates recurring invoices, sends invoice reminders and renewal alerts, and emails you a morning summary. You can also run it from the Automation page. Every email is recorded in the email log there.
+
 ## Client portal setup (one time)
 
 Clients log in at `/portal` to follow their projects, approve milestones, upload files, raise revision/support requests and accept contracts.
@@ -42,10 +63,10 @@ Supabase's built-in email only sends to your own team, which is why logins are s
 
 **Phase 1 — Business essentials**
 - [x] Client and lead CRM
-- [ ] Sales pipeline and follow-up reminders
-- [ ] Quotation and invoice generation
-- [ ] Payment recording and outstanding balances
-- [ ] Project templates and task tracking
+- [x] Sales pipeline and follow-up reminders
+- [x] Quotation and invoice generation
+- [x] Payment recording and outstanding balances
+- [x] Project templates and task tracking
 
 **Phase 2 — Client experience**
 - [x] Secure client login and dashboard
@@ -55,11 +76,11 @@ Supabase's built-in email only sends to your own team, which is why logins are s
 - [x] Contracts and acceptance records
 
 **Phase 3 — Automation**
-- [ ] Email notifications and reminders
-- [ ] Automatic project creation after payment
-- [ ] Recurring service invoices
-- [ ] Domain and hosting expiry alerts
-- [ ] Dashboard reporting and profitability
+- [x] Email notifications and reminders
+- [x] Automatic project creation after payment
+- [x] Recurring service invoices
+- [x] Domain and hosting expiry alerts
+- [x] Dashboard reporting and profitability
 
 **Phase 4 — Scale**
 - [ ] Team roles and workload management

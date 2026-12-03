@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireStaff, formText } from "@/lib/auth";
+import { emailStaffReplied } from "@/lib/email/events";
 import {
   REQUEST_PRIORITIES,
   REQUEST_STATUSES,
@@ -33,6 +34,7 @@ export async function staffReply(id: string, _prev: { error?: string }, formData
 
   // Replying to a new request moves it to "in progress"
   await supabase.from("requests").update({ status: "in_progress" }).eq("id", id).eq("status", "open");
+  await emailStaffReplied(id, body);
 
   revalidatePath(`/admin/requests/${id}`);
   revalidatePath(`/portal/requests/${id}`);

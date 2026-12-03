@@ -24,6 +24,11 @@ import {
   type RequestRow,
 } from "@/lib/portal/types";
 import { addMilestone, deleteMilestone, deleteProject, setMilestoneStatus } from "../actions";
+import { saveProjectAsTemplate } from "../../templates/actions";
+import { TaskList, type TaskRow } from "@/components/admin/task-list";
+import { ExpenseForm } from "@/components/admin/expense-form";
+import { formatMoney } from "@/lib/crm/types";
+import { STATUS_LABELS, type BillingDoc } from "@/lib/billing/types";
 
 const MILESTONE_LABELS: Record<string, string> = {
   awaiting_approval: "Ready for client approval",
@@ -39,16 +44,37 @@ export default async function ProjectPage({ params }: { params: { id: string } }
   if (!data) notFound();
   const project = data as Project & { contacts: { id: string; name: string; company: string | null } | null };
 
-  const [milestonesRes, docsRes, requestsRes, contractsRes] = await Promise.all([
+  const [milestonesRes, docsRes, requestsRes, contractsRes, tasksRes, billingRes, expensesRes] = await Promise.all([
     supabase.from("milestones").select("*").eq("project_id", project.id).order("position"),
     supabase.from("documents").select("*").eq("project_id", project.id).order("created_at", { ascending: false }),
     supabase.from("requests").select("*").eq("project_id", project.id).order("created_at", { ascending: false }),
     supabase.from("contracts").select("id, title, status, accepted_at").eq("project_id", project.id),
+    supabase.from("tasks").select("id, title, done, due_date, milestone_id").eq("project_id", project.id).order("position"),
+    supabase
+      .from("billing_docs")
+      .select("id, kind, number, status, total, balance, amount_paid")
+      .eq("project_id", project.id)
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("expenses")
+      .select("id, description, amount, spent_on, category")
+      .eq("project_id", project.id)
+      .order("spent_on", { ascending: false }),
   ]);
+  const expenses = (expensesRes.data ?? []) as { id: string; description: string; amount: number; spent_on: string; category: string }[];
   const milestones = (milestonesRes.data ?? []) as Milestone[];
   const documents = (docsRes.data ?? []) as DocumentRow[];
   const requests = (requestsRes.data ?? []) as RequestRow[];
   const contracts = (contractsRes.data ?? []) as Pick<Contract, "id" | "title" | "status" | "accepted_at">[];
+  const tasks = (tasksRes.data ?? []) as TaskRow[];
+  const billing = (billingRes.data ?? []) as Pick<BillingDoc, "id" | "kind" | "number" | "status" | "total" | "balance" | "amount_paid">[];
+  const liveInvoices = billing.filter((b) => b.kind === "invoice" && b.status !== "void" && b.status !== "draft");
+  const invoiced = liveInvoices.reduce((s, b) => s + Number(b.total), 0);
+  const received = liveInvoices.reduce((s, b) => s + Number(b.amount_paid), 0);
+  const spent = expenses.reduce((s, e) => s + Number(e.amount), 0);
+  const milestoneIds = new Set(milestones.map((m) => m.id));
+  const generalTasks = tasks.filter((t) => !t.milestone_id || !milestoneIds.has(t.milestone_id));
+  const tasksDone = tasks.filter((t) => t.done).length;
 
   return (
     <div className="space-y-6">
@@ -75,6 +101,13 @@ export default async function ProjectPage({ params }: { params: { id: string } }
           <Button variant="outline" size="sm" asChild>
             <Link href={`/admin/projects/${project.id}/edit`}>Edit</Link>
           </Button>
+          {milestones.length > 0 && (
+            <form action={saveProjectAsTemplate.bind(null, project.id)}>
+              <Button type="submit" variant="outline" size="sm">
+                Save as template
+              </Button>
+            </form>
+          )}
           <DeleteButton
             action={deleteProject.bind(null, project.id)}
             name={project.name}
@@ -98,7 +131,8 @@ export default async function ProjectPage({ params }: { params: { id: string } }
         </div>
         <p className="mt-1 text-xs text-neutral-500">
           Set a milestone to &quot;Ready for client approval&quot; and the client can approve it or ask for changes in
-          their portal.
+          their portal. Tasks are internal; clients don&apos;t see them.
+          {tasks.length > 0 && ` ${tasksDone} of ${tasks.length} tasks done.`}
         </p>
 
         <ol className="mt-4 divide-y divide-neutral-100">
@@ -118,6 +152,13 @@ export default async function ProjectPage({ params }: { params: { id: string } }
                     <span className="font-medium">Client feedback:</span> {m.client_feedback}
                   </p>
                 )}
+                <div className="mt-2 border-l-2 border-neutral-100 pl-3">
+                  <TaskList
+                    projectId={project.id}
+                    milestoneId={m.id}
+                    tasks={tasks.filter((t) => t.milestone_id === m.id)}
+                  />
+                </div>
               </div>
               <div className="flex items-center gap-2">
                 <form action={setMilestoneStatus.bind(null, project.id, m.id)}>
@@ -142,6 +183,12 @@ export default async function ProjectPage({ params }: { params: { id: string } }
             </li>
           ))}
           {milestones.length === 0 && <li className="py-3 text-sm text-neutral-500">No milestones yet.</li>}
+          <li className="py-3">
+            <p className="text-sm font-medium text-neutral-600">General tasks</p>
+            <div className="mt-1">
+              <TaskList projectId={project.id} milestoneId={null} tasks={generalTasks} />
+            </div>
+          </li>
         </ol>
 
         <ActionForm
@@ -173,6 +220,73 @@ export default async function ProjectPage({ params }: { params: { id: string } }
         </section>
 
         <div className="space-y-6">
+          <section className="rounded-xl border border-neutral-200 bg-white p-6">
+            <h2 className="font-medium">Money</h2>
+            <dl className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+              <div>
+                <dt className="text-neutral-500">Invoiced</dt>
+                <dd className="font-medium tabular-nums">{formatMoney(invoiced)}</dd>
+              </div>
+              <div>
+                <dt className="text-neutral-500">Received</dt>
+                <dd className="font-medium tabular-nums">{formatMoney(received)}</dd>
+              </div>
+              <div>
+                <dt className="text-neutral-500">Expenses</dt>
+                <dd className="font-medium tabular-nums">{formatMoney(spent)}</dd>
+              </div>
+              <div>
+                <dt className="text-neutral-500">Profit so far</dt>
+                <dd className={`font-semibold tabular-nums ${received - spent < 0 ? "text-red-600" : "text-emerald-700"}`}>
+                  {formatMoney(received - spent)}
+                </dd>
+              </div>
+            </dl>
+            {expenses.length > 0 && (
+              <ul className="mt-4 divide-y divide-neutral-100 text-sm">
+                {expenses.map((e) => (
+                  <li key={e.id} className="flex justify-between gap-3 py-1.5">
+                    <span>
+                      {e.description} <span className="text-xs text-neutral-500">· {formatDay(e.spent_on)}</span>
+                    </span>
+                    <span className="tabular-nums">{formatMoney(Number(e.amount))}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className="mt-3">
+              <ExpenseForm projectId={project.id} />
+            </div>
+          </section>
+
+          <section className="rounded-xl border border-neutral-200 bg-white p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-medium">Quotes & invoices</h2>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" asChild>
+                  <Link href={`/admin/billing/new?kind=quote&project=${project.id}`}>New quote</Link>
+                </Button>
+                <Button variant="outline" size="sm" asChild>
+                  <Link href={`/admin/billing/new?kind=invoice&project=${project.id}`}>New invoice</Link>
+                </Button>
+              </div>
+            </div>
+            <ul className="mt-3 divide-y divide-neutral-100">
+              {billing.map((b) => (
+                <li key={b.id} className="flex items-center justify-between gap-3 py-2 text-sm">
+                  <Link href={`/admin/billing/${b.id}`} className="font-mono hover:underline">
+                    {b.number}
+                  </Link>
+                  <span className="flex items-center gap-3">
+                    <span className="tabular-nums text-neutral-600">{formatMoney(Number(b.total))}</span>
+                    <Pill value={b.status} labels={STATUS_LABELS} />
+                  </span>
+                </li>
+              ))}
+              {billing.length === 0 && <li className="py-2 text-sm text-neutral-500">None yet.</li>}
+            </ul>
+          </section>
+
           <section className="rounded-xl border border-neutral-200 bg-white p-6">
             <h2 className="font-medium">Requests</h2>
             <ul className="mt-3 divide-y divide-neutral-100">

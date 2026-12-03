@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getClientProfile } from "@/lib/auth";
 import { Pill, ProgressBar } from "@/components/shared/badges";
+import { formatMoney } from "@/lib/crm/types";
 import {
   formatDay,
   milestoneProgress,
@@ -18,14 +19,20 @@ export default async function PortalHome() {
   const { supabase, profile } = await getClientProfile();
   if (!profile) return null;
 
-  const [projectsRes, contractsRes, requestsRes] = await Promise.all([
+  const [projectsRes, contractsRes, requestsRes, invoicesRes] = await Promise.all([
     supabase
       .from("projects")
       .select("id, name, status, due_date, milestones(id, title, status)")
       .order("created_at", { ascending: false }),
     supabase.from("contracts").select("id, title, status, sent_at").eq("status", "sent"),
     supabase.from("requests").select("id, title, status").in("status", ["open", "in_progress"]),
+    supabase
+      .from("billing_docs")
+      .select("id, number, balance, due_date")
+      .eq("kind", "invoice")
+      .in("status", ["sent", "partially_paid"]),
   ]);
+  const unpaid = (invoicesRes.data ?? []) as { id: string; number: string; balance: number; due_date: string | null }[];
   const projects = (projectsRes.data ?? []) as ProjectRow[];
   const pendingContracts = (contractsRes.data ?? []) as Pick<Contract, "id" | "title" | "status" | "sent_at">[];
   const openRequests = (requestsRes.data ?? []) as Pick<RequestRow, "id" | "title" | "status">[];
@@ -41,10 +48,23 @@ export default async function PortalHome() {
         {profile.company && <p className="text-neutral-500">{profile.company}</p>}
       </div>
 
-      {(approvals.length > 0 || pendingContracts.length > 0) && (
+      {(approvals.length > 0 || pendingContracts.length > 0 || unpaid.length > 0) && (
         <section className="rounded-xl border border-amber-200 bg-amber-50 p-6">
           <h2 className="font-medium text-amber-900">Waiting for you</h2>
           <ul className="mt-3 space-y-2 text-sm">
+            {unpaid.map((inv) => (
+              <li key={inv.id}>
+                <a
+                  href={`/billing/${inv.id}/print`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-amber-900 underline"
+                >
+                  Invoice {inv.number}: {formatMoney(Number(inv.balance))} due
+                </a>
+                {inv.due_date && <span className="text-amber-800"> by {formatDay(inv.due_date)}</span>}
+              </li>
+            ))}
             {pendingContracts.map((c) => (
               <li key={c.id}>
                 <Link href={`/portal/contracts/${c.id}`} className="font-medium text-amber-900 underline">

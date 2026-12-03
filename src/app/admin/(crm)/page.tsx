@@ -3,6 +3,9 @@ import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { LEAD_STATUSES, formatDate, formatMoney, type Contact } from "@/lib/crm/types";
+import { FollowUpList, type FollowUpRow } from "@/components/admin/follow-ups";
+import { formatDay } from "@/lib/portal/types";
+import { isOverdue, todayISO, type BillingDoc } from "@/lib/billing/types";
 
 export default async function AdminHome() {
   const supabase = createClient();
@@ -48,6 +51,39 @@ export default async function AdminHome() {
   }[];
   const hasAttention = (openRequests.count ?? 0) > 0 || changes.length > 0 || accepted.length > 0;
 
+  // Follow-ups due within a week (including overdue), tasks due within a week, and money owed
+  const weekAhead = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+  const [followRes, taskRes, invoiceRes] = await Promise.all([
+    supabase
+      .from("follow_ups")
+      .select("id, contact_id, due_at, note, contacts(name, company)")
+      .is("done_at", null)
+      .lte("due_at", weekAhead.toISOString())
+      .order("due_at")
+      .limit(20),
+    supabase
+      .from("tasks")
+      .select("id, title, due_date, project_id, projects(name)")
+      .eq("done", false)
+      .not("due_date", "is", null)
+      .lte("due_date", weekAhead.toISOString().slice(0, 10))
+      .order("due_date")
+      .limit(15),
+    supabase.from("billing_docs").select("balance, due_date, kind, status").eq("kind", "invoice").in("status", ["sent", "partially_paid"]),
+  ]);
+  const followUps = (followRes.data ?? []) as unknown as FollowUpRow[];
+  const dueTasks = (taskRes.data ?? []) as unknown as {
+    id: string;
+    title: string;
+    due_date: string;
+    project_id: string;
+    projects: { name: string } | null;
+  }[];
+  const openInvoices = (invoiceRes.data ?? []) as Pick<BillingDoc, "balance" | "due_date" | "kind" | "status">[];
+  const outstanding = openInvoices.reduce((s, d) => s + Number(d.balance), 0);
+  const overdueAmount = openInvoices.filter(isOverdue).reduce((s, d) => s + Number(d.balance), 0);
+  const today = todayISO();
+
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -87,10 +123,44 @@ export default async function AdminHome() {
         </section>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Stat label="Open leads" value={String(openLeads.length)} href="/admin/contacts?kind=lead" />
-        <Stat label="Open lead value" value={formatMoney(openValue)} />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Stat label="Open leads" value={String(openLeads.length)} href="/admin/pipeline" />
+        <Stat label="Pipeline value" value={formatMoney(openValue)} href="/admin/pipeline" />
         <Stat label="Clients" value={String(clients.length)} href="/admin/contacts?kind=client" />
+        <Stat
+          label={overdueAmount > 0 ? `Owed to you (${formatMoney(overdueAmount)} overdue)` : "Owed to you"}
+          value={formatMoney(outstanding)}
+          href="/admin/billing?kind=invoice&filter=outstanding"
+        />
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+          <h2 className="font-medium">Follow-ups this week</h2>
+          <div className="mt-3">
+            <FollowUpList items={followUps} showContact />
+          </div>
+        </section>
+        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+          <h2 className="font-medium">Tasks due this week</h2>
+          <ul className="mt-3 divide-y divide-neutral-100">
+            {dueTasks.map((t) => (
+              <li key={t.id} className="flex items-center justify-between gap-3 py-2 text-sm">
+                <div className="min-w-0">
+                  <p className="truncate">{t.title}</p>
+                  <Link href={`/admin/projects/${t.project_id}`} className="text-xs text-neutral-500 hover:underline">
+                    {t.projects?.name}
+                  </Link>
+                </div>
+                <span className={`shrink-0 text-xs ${t.due_date < today ? "font-medium text-red-600" : "text-neutral-500"}`}>
+                  {t.due_date < today ? "Overdue · " : ""}
+                  {formatDay(t.due_date)}
+                </span>
+              </li>
+            ))}
+            {dueTasks.length === 0 && <li className="py-2 text-sm text-neutral-500">Nothing due.</li>}
+          </ul>
+        </section>
       </div>
 
       <section className="rounded-xl border border-neutral-200 bg-white p-6">

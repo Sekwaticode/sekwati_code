@@ -20,6 +20,10 @@ export function CreateLoginForm({ action, defaultEmail }: { action: Action; defa
           Create portal login
         </SubmitButton>
       </div>
+      <label className="flex items-center gap-2 text-sm text-neutral-600">
+        <input type="checkbox" name="send_email" defaultChecked className="h-4 w-4" />
+        Email the login details to the client
+      </label>
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
     </form>
   );
@@ -52,7 +56,11 @@ function NewPassword({ state }: { state: PortalState }) {
 
   return (
     <div className="mt-3 space-y-2 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm">
-      <p className="font-medium text-emerald-900">Login ready. Send these details to the client. The password won&apos;t be shown again.</p>
+      <p className="font-medium text-emerald-900">
+        {state.emailed
+          ? "Login ready and emailed to the client. You can also copy the details below. The password won't be shown again."
+          : "Login ready. Send these details to the client. The password won't be shown again."}
+      </p>
       <pre className="whitespace-pre-wrap rounded bg-white p-3 font-mono text-xs">{message}</pre>
       <Button
         type="button"
