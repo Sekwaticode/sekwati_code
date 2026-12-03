@@ -8,6 +8,8 @@ import { SubmitButton } from "./submit-button";
 import { saveSettings, type SettingsState } from "@/app/admin/(crm)/settings/actions";
 import type { BusinessSettings } from "@/lib/billing/types";
 
+const ACCOUNT_TYPES = ["Entrepreneur Account", "Cheque / Current", "Savings", "Business Cheque", "Transmission"];
+
 export function SettingsForm({ settings }: { settings: BusinessSettings }) {
   const [state, action] = useFormState<SettingsState, FormData>(saveSettings, {});
   const field = (name: keyof BusinessSettings, text: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
@@ -27,6 +29,7 @@ export function SettingsForm({ settings }: { settings: BusinessSettings }) {
           {field("website", "Website")}
           {field("email", "Email", { type: "email" })}
           {field("phone", "Phone")}
+          {field("registration_number", "Company reg. no. (CIPC)", { placeholder: "e.g. 2026/942113/07" })}
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="address">Address</Label>
@@ -52,6 +55,25 @@ export function SettingsForm({ settings }: { settings: BusinessSettings }) {
         <div className="grid gap-4 sm:grid-cols-2">
           {field("bank_name", "Bank")}
           {field("bank_account_name", "Account holder")}
+          <div className="space-y-1.5">
+            <Label htmlFor="bank_account_type">Account type</Label>
+            <select
+              id="bank_account_type"
+              name="bank_account_type"
+              defaultValue={settings.bank_account_type ?? ""}
+              className="flex h-10 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm"
+            >
+              <option value="">Not specified</option>
+              {[
+                ...ACCOUNT_TYPES,
+                ...(settings.bank_account_type && !ACCOUNT_TYPES.includes(settings.bank_account_type) ? [settings.bank_account_type] : []),
+              ].map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
+          </div>
           {field("bank_account_number", "Account number")}
           {field("bank_branch_code", "Branch code")}
         </div>

@@ -18,6 +18,16 @@ alter table public.business_settings
   add column if not exists auto_project_template_id uuid references public.project_templates (id) on delete set null,
   add column if not exists expiry_alert_days int[] not null default '{30,14,7,1}';
 
+-- Company registration (CIPC) number, printed on quotes and invoices
+alter table public.business_settings add column if not exists registration_number text;
+update public.business_settings set registration_number = '2026/942113/07'
+  where id = 1 and registration_number is null;
+
+-- Bank account type (e.g. Cheque / Current, Savings), shown with banking details on invoices
+alter table public.business_settings add column if not exists bank_account_type text;
+update public.business_settings set bank_account_type = 'Entrepreneur Account'
+  where id = 1 and bank_account_type is null;
+
 do $$ begin
   alter table public.business_settings add constraint business_settings_trigger_check
     check (auto_project_trigger in ('first_payment', 'paid_in_full'));

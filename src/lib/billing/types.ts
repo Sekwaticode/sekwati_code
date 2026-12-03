@@ -67,11 +67,13 @@ export type BusinessSettings = {
   phone: string | null;
   address: string | null;
   website: string | null;
+  registration_number: string | null;
   vat_registered: boolean;
   vat_number: string | null;
   vat_rate: number;
   bank_name: string | null;
   bank_account_name: string | null;
+  bank_account_type: string | null;
   bank_account_number: string | null;
   bank_branch_code: string | null;
   payment_terms_days: number;

@@ -39,6 +39,7 @@ export default async function CrmLayout({ children }: { children: React.ReactNod
               ["/admin/projects", "Projects"],
               ["/admin/billing", "Billing"],
               ["/admin/requests", "Requests"],
+              ["/admin/outreach", "Outreach"],
               ["/admin/reports", "Reports"],
             ].map(([href, text]) => (
               <Link key={href} href={href} className="text-neutral-600 hover:text-neutral-900">

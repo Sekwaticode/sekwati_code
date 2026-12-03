@@ -24,6 +24,7 @@ export function BillingDocView({
           <p className="text-xl font-bold">{settings?.business_name ?? "Sekwaticode"}</p>
           <div className="mt-1 whitespace-pre-line text-xs leading-relaxed text-neutral-600">
             {[settings?.address, settings?.email, settings?.phone, settings?.website].filter(Boolean).join("\n")}
+            {settings?.registration_number ? `\nReg no: ${settings.registration_number}` : ""}
             {settings?.vat_registered && settings.vat_number ? `\nVAT no: ${settings.vat_number}` : ""}
           </div>
         </div>
@@ -124,6 +125,12 @@ export function BillingDocView({
                   <>
                     <dt className="text-neutral-500">Account</dt>
                     <dd>{settings.bank_account_name}</dd>
+                  </>
+                )}
+                {settings?.bank_account_type && (
+                  <>
+                    <dt className="text-neutral-500">Type</dt>
+                    <dd>{settings.bank_account_type}</dd>
                   </>
                 )}
                 <dt className="text-neutral-500">Number</dt>
