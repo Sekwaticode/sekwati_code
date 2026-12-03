@@ -1,3 +1,9 @@
 [build]
   command = "npm run build"
   publish = ".next"
+
+# The NEXT_PUBLIC_ Supabase values are public by design (Next.js builds them into the
+# browser code), so don't let secrets scanning fail the build on them. Real secrets
+# (SUPABASE_SECRET_KEY, RESEND_API_KEY, CRON_SECRET) are still scanned.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"
