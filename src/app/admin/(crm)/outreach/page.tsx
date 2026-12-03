@@ -17,7 +17,7 @@ export default async function OutreachPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">WhatsApp outreach</h1>
+          <h1 className="text-xl font-semibold sm:text-2xl">WhatsApp outreach</h1>
           <p className="max-w-2xl text-sm text-neutral-500">
             NCR-registered debt counsellors. Press <strong>Open in WhatsApp</strong> to open the message ready to send:
             the lead is saved as contacted straight away and added to Contacts and the Pipeline with a WhatsApp
@@ -29,7 +29,7 @@ export default async function OutreachPage() {
 
       {error ? (
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          Couldn&apos;t load leads: {error.message}. Have you run <code>supabase/migrations/0005_outreach.sql</code>{" "}
+          Couldn&apos;t load leads: {error.message}. Have you run <code className="break-all">supabase/migrations/0005_outreach.sql</code>{" "}
           in Supabase?
         </div>
       ) : leads.length ? (

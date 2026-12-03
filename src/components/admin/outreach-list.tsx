@@ -102,20 +102,20 @@ export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-3 gap-3 sm:max-w-md">
+      <div className="grid grid-cols-3 gap-2 sm:max-w-md sm:gap-3">
         {[
           [leads.length, "leads"],
           [contacted, "contacted"],
           [leads.length - contacted, "still to go"],
         ].map(([n, text]) => (
-          <div key={text} className="rounded-xl border border-neutral-200 bg-white px-4 py-3">
-            <p className="text-2xl font-semibold tabular-nums">{n}</p>
+          <div key={text} className="rounded-xl border border-neutral-200 bg-white px-3 py-2 sm:px-4 sm:py-3">
+            <p className="text-xl font-semibold tabular-nums sm:text-2xl">{n}</p>
             <p className="text-xs text-neutral-500">{text}</p>
           </div>
         ))}
       </div>
 
-      <div className="sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b border-neutral-200 bg-neutral-50 py-3">
+      <div className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center gap-2 border-b border-neutral-200 bg-neutral-50 px-4 py-3 sm:mx-0 sm:gap-3 sm:px-0">
         <Input
           type="search"
           value={q}
@@ -125,7 +125,7 @@ export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
           }}
           placeholder="Search name, practice, town or number"
           aria-label="Search leads"
-          className="min-w-[220px] flex-1 bg-white"
+          className="w-full bg-white sm:w-auto sm:min-w-[220px] sm:flex-1"
         />
         <select
           value={mode}
@@ -134,7 +134,7 @@ export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
             setShown(PAGE);
           }}
           aria-label="Show"
-          className={`${selectClass} w-auto bg-white`}
+          className={`${selectClass} min-w-0 flex-1 bg-white sm:w-auto sm:flex-none`}
         >
           <option value="todo">Not contacted yet</option>
           <option value="opened">Contacted</option>
@@ -143,11 +143,12 @@ export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
         <button
           type="button"
           onClick={copyContacted}
-          className="h-10 rounded-md border border-neutral-200 bg-white px-3 text-sm font-medium hover:bg-neutral-100"
+          className="h-10 shrink-0 rounded-md border border-neutral-200 bg-white px-3 text-sm font-medium hover:bg-neutral-100"
         >
-          Copy contacted list
+          <span className="sm:hidden">Copy contacted</span>
+          <span className="hidden sm:inline">Copy contacted list</span>
         </button>
-        <span className="text-xs text-neutral-500">{rows.length} shown</span>
+        <span className="w-full text-xs text-neutral-500 sm:w-auto">{rows.length} shown</span>
       </div>
 
       {!rows.length ? (
@@ -162,15 +163,15 @@ export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
               }`}
             >
               <div className="min-w-0">
-                <p className="font-medium">
-                  {l.name}
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
+                  <span className="break-words">{l.name}</span>
                   {l.contacted_at && (
-                    <span className="ml-2 rounded-full bg-emerald-600 px-2 py-0.5 align-[2px] text-xs font-semibold text-white">
+                    <span className="whitespace-nowrap rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-semibold text-white">
                       Contacted {day(l.contacted_at)}
                     </span>
                   )}
                 </p>
-                <p className="text-sm text-neutral-500">
+                <p className="break-words text-sm text-neutral-500">
                   {[l.practice, l.town, fmtNum(l.mobile), l.ncr_number, l.registered_on && `Reg. ${l.registered_on}`]
                     .filter(Boolean)
                     .join(" · ")}
@@ -182,7 +183,7 @@ export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => open(l)}
-                  className="inline-flex h-10 items-center rounded-md bg-emerald-600 px-4 text-sm font-semibold text-white hover:bg-emerald-700"
+                  className="inline-flex h-11 w-full items-center justify-center rounded-md bg-emerald-600 px-4 text-sm font-semibold text-white hover:bg-emerald-700 sm:h-10 sm:w-auto"
                 >
                   Open in WhatsApp
                 </a>
@@ -234,7 +235,7 @@ export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
       {toast && (
         <div
           role="status"
-          className={`fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-lg px-4 py-2 text-sm text-white shadow-lg ${
+          className={`fixed inset-x-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 mx-auto w-fit max-w-[calc(100%-2rem)] rounded-lg px-4 py-2 text-center text-sm text-white shadow-lg sm:max-w-md ${
             toast.error ? "bg-red-600" : "bg-neutral-900"
           }`}
         >
