@@ -1,7 +1,7 @@
 "use client";
 import ArrowRight from "@/assets/arrow-right.svg";
-import rocketImage from "@/assets/rocket.png";
-import manHalfMoon from "@/assets/astronaut-on-halfmoon.png";
+import rocketImage from "@/assets/cta-frame-12.png";
+import manHalfMoon from "@/assets/cta-frame-11.png";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
@@ -14,7 +14,7 @@ export const CallToAction = () => {
   });
 
   const translateY = useTransform(scrollYProgress, [0, 2], [150, -150]);
-  const translateX = useTransform(scrollYProgress, [0, 3], [150, -150]);
+  const translateX = useTransform(scrollYProgress, [0, 1], [-90, 70]);
 
   return (
     <section
@@ -31,18 +31,18 @@ export const CallToAction = () => {
           </p>
           <motion.img
             src={rocketImage.src}
-            alt="RocketImage"
-            width={360}
-            className="absolute -left-[350px] -top-[137px]"
+            alt=""
+            width={240}
+            className="hidden lg:block absolute -left-[340px] -top-[90px] w-[240px]"
             style={{
               translateX,
             }}
           />
           <motion.img
             src={manHalfMoon.src}
-            alt="Astronaut on half-moon"
-            width={360}
-            className="absolute -right-[331px] -top-[19px]"
+            alt=""
+            width={240}
+            className="hidden lg:block absolute -right-[300px] -top-[10px] w-[240px]"
             style={{
               translateY,
             }}

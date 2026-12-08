@@ -1,7 +1,7 @@
 "use client";
-import productImage from "@/assets/retroComputer.png";
-import astronautImage from "@/assets/astronaut.png";
-import handImage from "@/assets/hand.png";
+import productImage from "@/assets/showcase-frame-91.png";
+import astronautImage from "@/assets/showcase-frame-94.png";
+import handImage from "@/assets/showcase-frame-79.png";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
@@ -12,15 +12,19 @@ export const ProductShowcase = () => {
     target: sectionRef,
     offset: ["start end", "end start"],
   });
-  const translateY = useTransform(scrollYProgress, [1, 2], [150, -150]);
+  // Each image drifts at its own speed as the section scrolls past, for a sense of depth.
+  const translateY = useTransform(scrollYProgress, [0, 1], [150, -150]);
+  const astronautY = useTransform(scrollYProgress, [0, 1], [260, -260]);
+  const handY = useTransform(scrollYProgress, [0, 1], [-200, 200]);
   return (
     <section
       ref={sectionRef}
       className="py-24 overflow-x-clip"
     id="About"
     >
-      <div className="container">
-        <div className="section-heading">
+      <div className="container grid items-center gap-10 md:grid-cols-2 lg:gap-16">
+        {/* Text column: centred on phones, left-aligned beside the images from tablet up. */}
+        <div className="max-w-[540px] mx-auto md:mx-0 [&_.section-title]:md:text-left [&_.section-description]:md:text-left">
           {/* <div className="flex justify-center">
             <div className="tag">Boost your productivity</div>
           </div> */}
@@ -40,32 +44,33 @@ export const ProductShowcase = () => {
             trusted partner in building impactful online experiences.
           </p>
         </div>
-        <div className="relative">
-          <motion.img 
-          src={productImage.src}
-           alt="Product Image"
-            className="mt-10"
+        {/* Image column */}
+        <div className="relative mx-auto w-full max-w-[520px]">
+          <motion.img
+            src={productImage.src}
+            alt=""
+            className="w-full"
             style={{
               translateY,
             }} />
           <motion.img
             src={astronautImage.src}
-            alt="Pyramid Image"
-            height={262}
-            width={262}
-            className="hidden md:block absolute -right-36 -top-32"
+            alt=""
+            height={160}
+            width={160}
+            className="hidden md:block absolute -right-6 -top-6 w-28 lg:w-40"
             style={{
-              translateY,
+              translateY: astronautY,
             }}
           />
           <motion.img
             src={handImage.src}
-            alt="Tube image"
-            height={248}
-            width={248}
-            className="hidden md:block absolute bottom-24 -left-36"
+            alt=""
+            height={150}
+            width={150}
+            className="hidden md:block absolute -left-6 bottom-6 w-24 lg:w-36"
             style={{
-              translateY,
+              translateY: handY,
             }}
           />
         </div>
