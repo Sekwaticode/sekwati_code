@@ -1,3 +1,5 @@
+import type { ProjectDetails, ServiceType } from "@/lib/projects/services";
+
 export const PROJECT_STATUSES = ["planning", "in_progress", "review", "completed", "on_hold"] as const;
 export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
 
@@ -31,6 +33,8 @@ export type Project = {
   name: string;
   description: string | null;
   status: ProjectStatus;
+  service_type: ServiceType;
+  details: ProjectDetails;
   start_date: string | null;
   due_date: string | null;
   created_at: string;

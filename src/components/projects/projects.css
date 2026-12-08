@@ -1,0 +1,133 @@
+/*
+ * Projects grid + case-study pages, with a cross-document view transition:
+ * clicking a card grows it into the case study's hero, and the back link
+ * shrinks the hero back into its card.
+ *
+ * This file is only imported by the landing page's Projects section and the
+ * /projects/[slug] pages, so the opt-in below only applies to navigations
+ * between those pages. Links between them are plain <a> elements (full page
+ * loads): Next's <Link> does a client-side navigation, which a
+ * cross-document view transition never sees.
+ */
+
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* ---------- Shared "film" transition: card <-> hero ---------- */
+
+.project-card {
+  view-transition-class: film;
+}
+
+/* On a case study the card's partner is the cover's photo panel. Its name
+   comes from --vt-name on the cover wrapper (set per project in page.tsx). */
+.case-cover .cbh-photo {
+  view-transition-name: var(--vt-name);
+  view-transition-class: film;
+}
+
+/* The cover normally wipes its photo in after a delay. When the page was
+   reached through the card transition the photo must already be there for
+   the card to grow into: page-scripts.tsx turns that wipe off on arrival. */
+
+::view-transition-group(.film) {
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+::view-transition-old(.film),
+::view-transition-new(.film) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The new state sits on top at full opacity while the group morphs; the old
+   one fades out underneath part-way through. */
+::view-transition-new(.film) {
+  animation: none;
+}
+
+::view-transition-old(.film) {
+  animation: vt-fade-out 0.1s linear 0.35s both;
+}
+
+/* A card or hero with no partner on the other page. */
+::view-transition-old(.film):only-child {
+  animation: vt-fade-out 0.25s ease both;
+}
+
+::view-transition-new(.film):only-child {
+  animation: vt-fade-in 0.3s ease 0.6s both;
+}
+
+/* Going back to the grid: keep the big hero on top as it shrinks, and only
+   reveal the card underneath at the very end. */
+:root:has(.projects-home)::view-transition-old(.film) {
+  z-index: 1;
+  animation: vt-fade-out 0.2s ease 0.7s both;
+}
+
+/* The cover's headline needs no transition of its own: its lines rise in
+   with the cover's entrance animation, which plays live during the morph. */
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+
+/* ---------- Gradient cover (used when a project has no video) ---------- */
+
+.project-cover {
+  background:
+    radial-gradient(60% 80% at 18% 22%, var(--c1), transparent 70%),
+    radial-gradient(55% 70% at 85% 28%, var(--c2), transparent 70%),
+    radial-gradient(80% 90% at 55% 105%, var(--c3), transparent 72%),
+    #0b0b12;
+  background-size: 160% 160%;
+  animation: cover-drift 16s ease-in-out infinite alternate;
+}
+
+.project-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%);
+}
+
+@keyframes cover-drift {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-cover {
+    animation: none;
+  }
+}
+

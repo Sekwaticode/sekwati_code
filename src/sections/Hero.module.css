@@ -1,0 +1,332 @@
+/*
+  Scroll-driven hero: the five service icons rise from the bottom into a sentence,
+  then tumble down into a services card. Hero.tsx drives the motion; this file is layout.
+*/
+
+.hero {
+  --ink: #010d3e;
+  --muted: #5b6079;
+  --card: #111111;
+  --accent: #b8f27c; /* the pale green from the icons */
+  --accent-ink: #14210a;
+
+  position: relative;
+  /* Scroll distance for the whole sequence: the stage stays pinned for all of it */
+  height: 800svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* ---------- Opening headline ---------- */
+
+.heroHeader {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: min(92vw, 1100px);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  will-change: transform, opacity, filter;
+}
+
+.title {
+  font-size: clamp(2.6rem, 7vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  background: linear-gradient(to bottom, #000, #4D7C0F);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.badge {
+  display: inline-block;
+  width: 0.82em;
+  height: 0.82em;
+  margin: 0 0.04em;
+  padding: 0.1em;
+  vertical-align: -0.08em;
+  border-radius: 0.16em;
+  background: var(--card);
+  box-shadow: 0 0.12em 0.25em rgba(0, 0, 0, 0.18);
+  transform: rotate(-4deg);
+}
+
+.badge img,
+.flyer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.subtitle {
+  max-width: 30rem;
+  margin: 1.5rem auto 0;
+  color: var(--ink);
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 1.75rem;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: #000;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.textBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 1rem;
+  color: #000;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.textBtn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Where the icons sit at the start: big, along the bottom edge, half cut off */
+.heroRow {
+  position: absolute;
+  left: 8vw;
+  right: 8vw;
+  bottom: -4vw;
+  display: flex;
+  gap: 1.5vw;
+  visibility: hidden;
+}
+
+.heroSlot {
+  flex: 1;
+  aspect-ratio: 1;
+}
+
+/* ---------- The sentence ---------- */
+
+.statement {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(90vw, 1000px);
+  transform: translate(-50%, -50%);
+  color: var(--ink);
+  text-align: center;
+  font-size: clamp(1.75rem, 3.9vw, 4.1rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  will-change: transform, opacity;
+}
+
+.word {
+  --t: 0;
+  display: inline-block;
+  opacity: var(--t);
+  filter: blur(calc((1 - var(--t)) * 10px));
+  transform: translateY(calc((1 - var(--t)) * 0.15em));
+}
+
+.slot {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin: 0 0.12em;
+  vertical-align: -0.14em;
+}
+
+/* ---------- Services card ---------- */
+
+.servicesCard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(92vw, 1140px);
+  /* Starts below the stage so it never flashes over the headline before the script runs */
+  transform: translate(-50%, calc(-50% + 100svh));
+  will-change: transform;
+}
+
+.cardBody {
+  position: relative;
+  z-index: 2;
+  padding: 1rem;
+  border-radius: 1.5rem;
+  background: var(--card);
+  color: #fff;
+  box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.35);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.cardStar {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+  border: 1px solid #2c2c2c;
+  border-radius: 8px;
+}
+
+.cardCount {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: auto;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #2c2c2c;
+  border-radius: 7px;
+  color: #b5b5b5;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.cardCount i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade37;
+  box-shadow: 0 0 8px #4ade37;
+}
+
+.cardSlots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  padding: 0.75rem 0.5rem 0.5rem;
+}
+
+.cardSlot {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+/* Name tag shown on hover, once the icons have landed */
+.cardSlot::after {
+  content: attr(data-name);
+  position: absolute;
+  left: 50%;
+  bottom: -0.25rem;
+  z-index: 6;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.isLive .cardSlot:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.cardBar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: -1.5rem;
+  padding: 2.25rem 1rem 1rem;
+  border-radius: 0 0 1.5rem 1.5rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transform: translateY(-100%);
+  will-change: transform;
+}
+
+/* ---------- The flying icons ---------- */
+
+.flyers {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.flyer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 100px;
+  opacity: 0; /* shown once the first frame has placed it */
+  will-change: transform, width, height;
+}
+
+.flyer img {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.flyer.isHover img {
+  transform: translateY(-6%) scale(1.08) rotate(-4deg);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 800px) {
+  .heroHeader {
+    top: 42%;
+  }
+
+  .heroRow {
+    left: 4vw;
+    right: 4vw;
+    bottom: 16svh;
+  }
+
+  .cardHead {
+    font-size: 0.7rem;
+  }
+
+  .cardSlots {
+    gap: 0.4rem;
+    padding: 0.5rem 0 0.25rem;
+  }
+
+  .cardBar {
+    font-size: 0.8rem;
+  }
+}

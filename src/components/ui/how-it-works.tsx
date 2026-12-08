@@ -37,17 +37,17 @@ const Pin = ({ className }: { className?: string }) => (
 const BG_COLORS: Record<ColorTheme, string> = {
   orange: "bg-orange-50",
   blue: "bg-blue-50",
-  purple: "bg-purple-50",
+  purple: "bg-lime-50",
 };
 const TEXT_COLORS: Record<ColorTheme, string> = {
   orange: "text-orange-500",
   blue: "text-blue-600",
-  purple: "text-purple-600",
+  purple: "text-lime-700",
 };
 const BORDER_COLORS: Record<ColorTheme, string> = {
   orange: "border-orange-100",
   blue: "border-blue-100",
-  purple: "border-purple-100",
+  purple: "border-lime-200",
 };
 
 const Card = ({

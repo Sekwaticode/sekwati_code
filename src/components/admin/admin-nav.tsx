@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const MAIN = [
+  ["/admin", "Dashboard"],
   ["/admin/pipeline", "Pipeline"],
   ["/admin/contacts", "Contacts"],
   ["/admin/projects", "Projects"],
@@ -15,12 +16,14 @@ const MAIN = [
 ];
 
 const MORE = [
+  ["/admin/overview", "CRM overview"],
   ["/admin/recurring", "Recurring invoices"],
   ["/admin/services", "Domains & renewals"],
   ["/admin/expenses", "Expenses"],
   ["/admin/contracts", "Contracts"],
   ["/admin/templates", "Project templates"],
   ["/admin/automation", "Automation & emails"],
+  ["/admin/brand-kit", "Brand kit"],
   ["/admin/settings", "Settings"],
 ];
 
@@ -52,7 +55,9 @@ export function AdminNav({ account }: { account: React.ReactNode }) {
     };
   }, [moreOpen]);
 
-  const active = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  // "/admin" (the dashboard) only matches itself, or it would light up on every admin page
+  const active = (href: string) =>
+    href === "/admin" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
   const moreActive = MORE.some(([href]) => active(href));
 
   return (

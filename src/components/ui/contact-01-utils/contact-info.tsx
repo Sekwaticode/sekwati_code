@@ -21,7 +21,7 @@ const ContactInfo = () => {
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h2 className="text-3xl md:text-[54px] md:leading-[60px] font-bold tracking-tighter bg-gradient-to-b from-black to-[#630330] text-transparent bg-clip-text">
+        <h2 className="text-3xl md:text-[54px] md:leading-[60px] font-bold tracking-tighter bg-gradient-to-b from-black to-[#4D7C0F] text-transparent bg-clip-text">
           Contact us Now
         </h2>
         <p className="text-[22px] leading-[30px] tracking-tight text-[#010D3E] mt-5">

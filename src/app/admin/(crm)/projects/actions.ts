@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireStaff, formDate, formText } from "@/lib/auth";
 import { applyTemplate } from "@/lib/projects/apply-template";
+import { isServiceType, parseDetails } from "@/lib/projects/services";
 import { emailMilestoneReady } from "@/lib/email/events";
 import {
   MILESTONE_STATUSES,
@@ -19,9 +20,13 @@ function parseProject(formData: FormData) {
   const name = formText(formData, "name", 200);
   if (!name) return { error: "Project name is required." } as const;
   const status = String(formData.get("status") ?? "planning") as ProjectStatus;
+  const rawService = formData.get("service_type");
+  const serviceType = isServiceType(rawService) ? rawService : "website";
   return {
     data: {
       name,
+      service_type: serviceType,
+      details: parseDetails(serviceType, formData),
       description: formText(formData, "description", 5000),
       status: PROJECT_STATUSES.includes(status) ? status : "planning",
       start_date: formDate(formData, "start_date"),
@@ -64,6 +69,18 @@ export async function updateProject(id: string, _prev: FormState, formData: Form
 
   revalidatePath("/admin", "layout");
   redirect(`/admin/projects/${id}`);
+}
+
+/** Kanban drag: change a project's status. */
+export async function moveProject(projectId: string, status: string): Promise<FormState> {
+  const supabase = await requireStaff();
+  if (!UUID_RE.test(projectId) || !(PROJECT_STATUSES as readonly string[]).includes(status)) {
+    return { error: "That move isn't allowed." };
+  }
+  const { error } = await supabase.from("projects").update({ status }).eq("id", projectId);
+  if (error) return { error: error.message };
+  revalidatePath("/admin", "layout");
+  return {};
 }
 
 export async function deleteProject(id: string) {

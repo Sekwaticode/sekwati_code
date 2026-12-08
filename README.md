@@ -59,6 +59,18 @@ Clients log in at `/portal` to follow their projects, approve milestones, upload
 
 Supabase's built-in email only sends to your own team, which is why logins are shared by hand for now. Email invites and notifications come in Phase 3.
 
+## Brand kit (admin only)
+
+Logos, icons, the email signature, quote and invoice templates, and past quotes and invoices are at **Admin, More, Brand kit** (`/admin/brand-kit`). The files live in the private Supabase storage bucket `brand-kit`, which has no storage policies: only the server can read it, after checking you are staff.
+
+The source files are in the `brand-kit/` folder, which is gitignored because it holds client documents. To add or replace files, change that folder (and `brand-kit/manifest.json`, which lists what the page shows), then run:
+
+```
+node --env-file=.env.local scripts/upload-brand-kit.mjs
+```
+
+The public logos the website itself uses are copied into `public/brand/`, and the favicon, app icons and link preview image into `src/app/`.
+
 ## Roadmap
 
 **Phase 1 — Business essentials**

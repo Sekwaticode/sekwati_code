@@ -34,3 +34,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Brand kit source files (client quotes and invoices). Uploaded to the private
+# Supabase "brand-kit" bucket with scripts/upload-brand-kit.mjs; never commit.
+/brand-kit/

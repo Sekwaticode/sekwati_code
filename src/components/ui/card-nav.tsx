@@ -12,9 +12,34 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode
 } from 'react';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
 import './card-nav.css';
+
+/*
+ * Hugeicons' ArrowUpRight01, inlined. Importing it from
+ * @hugeicons/core-free-icons pulled the package's ~6,000-icon barrel into
+ * every page (this nav is in the shared header), which made each page take
+ * far longer to compile in development.
+ */
+function ArrowUpRightIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      width={14}
+      height={14}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+      />
+    </svg>
+  );
+}
 
 export interface CardNavLink {
   label: string;
@@ -564,8 +589,8 @@ const CardNav = ({
                         },
                         <>
                           <span className={ARROW} aria-hidden="true">
-                            <HugeiconsIcon className={ARROW_OUT} icon={ArrowUpRight01Icon} size={14} strokeWidth={2} />
-                            <HugeiconsIcon className={ARROW_IN} icon={ArrowUpRight01Icon} size={14} strokeWidth={2} />
+                            <ArrowUpRightIcon className={ARROW_OUT} />
+                            <ArrowUpRightIcon className={ARROW_IN} />
                           </span>
                           {link.label}
                         </>

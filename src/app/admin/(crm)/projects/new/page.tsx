@@ -1,8 +1,13 @@
 import { createClient } from "@/lib/supabase/server";
 import { ProjectForm } from "@/components/admin/project-form";
 import { createProject } from "../actions";
+import { isServiceType } from "@/lib/projects/services";
 
-export default async function NewProjectPage({ searchParams }: { searchParams: { contact?: string } }) {
+export default async function NewProjectPage({
+  searchParams,
+}: {
+  searchParams: { contact?: string; service?: string };
+}) {
   const supabase = createClient();
   const [{ data }, { data: templates }] = await Promise.all([
     supabase
@@ -21,6 +26,7 @@ export default async function NewProjectPage({ searchParams }: { searchParams: {
         contacts={data ?? []}
         templates={templates ?? []}
         defaultContactId={searchParams.contact}
+        defaultServiceType={isServiceType(searchParams.service) ? searchParams.service : undefined}
         cancelHref={searchParams.contact ? `/admin/contacts/${searchParams.contact}` : "/admin/projects"}
       />
     </div>

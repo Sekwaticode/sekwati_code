@@ -1,10 +1,8 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import CardNav, { type CardNavItem } from "@/components/ui/card-nav";
-import logo from "@/assets/logo.png";
 
 const navItems: CardNavItem[] = [
   {
@@ -13,6 +11,7 @@ const navItems: CardNavItem[] = [
     links: [
       { label: "Home", href: "/" },
       { label: "About", href: "/about" },
+      { label: "Projects", href: "/#projects" },
       { label: "Testimonials", href: "/testimonials" },
     ],
   },
@@ -45,7 +44,7 @@ export const Header = () => {
         </p>
         <Link
           href="/contact"
-          className="bg-[linear-gradient(to_right,#DD7DDF,#E1CD86,#BBCB92,#71C2EF,#3BFFFF,#DD7DDF)]
+          className="bg-[linear-gradient(to_right,#C6FF00,#E1CD86,#9BE15D,#C6FF00)]
                      [background-size:200%] text-transparent bg-clip-text font-medium"
         >
           Contact Now
@@ -59,7 +58,8 @@ export const Header = () => {
       >
         <CardNav
           className="pointer-events-auto"
-          logo={<Image src={logo} alt="" height={32} priority />}
+          // eslint-disable-next-line @next/next/no-img-element
+          logo={<img src="/brand/logo-horizontal.svg" alt="" width={110} height={40} />}
           logoAlt="Sekwaticode home"
           logoHref="/"
           items={navItems}
@@ -70,7 +70,7 @@ export const Header = () => {
           cardEffect="rise"
           openOn="click"
           maxWidth={900}
-          style={{ "--cn-logo": "32px" } as CSSProperties}
+          style={{ "--cn-logo": "40px" } as CSSProperties}
         />
       </header>
     </>

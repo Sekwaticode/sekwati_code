@@ -28,6 +28,7 @@ import { saveProjectAsTemplate } from "../../templates/actions";
 import { TaskList, type TaskRow } from "@/components/admin/task-list";
 import { ExpenseForm } from "@/components/admin/expense-form";
 import { formatMoney } from "@/lib/crm/types";
+import { SERVICES, detailList, detailText, isServiceType, readDetails } from "@/lib/projects/services";
 import { STATUS_LABELS, type BillingDoc } from "@/lib/billing/types";
 
 const MILESTONE_LABELS: Record<string, string> = {
@@ -93,9 +94,28 @@ export default async function ProjectPage({ params }: { params: { id: string } }
           )}
           <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-neutral-600">
             <Pill value={project.status} />
+            {isServiceType(project.service_type) && (
+              <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-700">
+                {SERVICES[project.service_type].label}
+              </span>
+            )}
             <span>Start: {formatDay(project.start_date)}</span>
             <span>Due: {formatDay(project.due_date)}</span>
           </div>
+          {isServiceType(project.service_type) && (
+            <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              {SERVICES[project.service_type].fields.map((f) => {
+                const details = readDetails(project.details);
+                const value = f.kind === "list" ? detailList(details, f.key).join(", ") : detailText(details, f.key);
+                return value ? (
+                  <div key={f.key} className="flex gap-1">
+                    <dt className="text-neutral-500">{f.label}:</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ) : null;
+              })}
+            </dl>
+          )}
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" asChild>

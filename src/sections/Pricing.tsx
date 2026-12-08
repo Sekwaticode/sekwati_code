@@ -6,7 +6,7 @@ import type { PricingColumnProps } from "@/components/ui/pricing-utils/pricing-c
 const enquire = {
   label: "Enquire Now",
   href: "/contact",
-  scrollTo: "#Contact", // scrolls to the contact form when it's on the page
+  scrollTo: "#Contact", 
 };
 
 const pricingPlans: PricingColumnProps[] = [

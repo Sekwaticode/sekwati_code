@@ -2,13 +2,13 @@ import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { day, link, notifyClient, notifyStaff, rand } from "./notify";
 import { renderEmail, type EmailContent } from "./template";
-import { sendEmail } from "./send";
+import { sendEmail, type EmailResult } from "./send";
 
 async function sendDirect(
   to: string,
   contactId: string,
   msg: Omit<EmailContent, "businessName"> & { subject: string; kind: string }
-): Promise<boolean> {
+): Promise<EmailResult> {
   const admin = createAdminClient();
   const { data: s } = (await admin?.from("business_settings").select("business_name, email, notify_email").eq("id", 1).maybeSingle()) ?? {
     data: null,
@@ -23,7 +23,7 @@ async function sendDirect(
     contactId,
     replyTo: s?.notify_email || s?.email,
   });
-  return result.status === "sent";
+  return result;
 }
 
 // One function per event. Each looks up what it needs with the server key and never throws.
@@ -143,11 +143,11 @@ export function emailContractSent(contractId: string) {
   });
 }
 
-/** Sends login details to the new login's email. Returns true if it was sent. */
-export async function emailPortalLogin(contactId: string, email: string, password: string): Promise<boolean> {
+/** Sends login details to the new login's email. Returns the result, with the reason if it wasn't sent. */
+export async function emailPortalLogin(contactId: string, email: string, password: string): Promise<EmailResult> {
   try {
     // Sent only to the new login's address (never to other people at the same client)
-    const sent = await sendDirect(
+    return await sendDirect(
       email,
       contactId,
       {
@@ -165,10 +165,9 @@ export async function emailPortalLogin(contactId: string, email: string, passwor
         button: { label: "Log in", url: link("/portal/login") },
       }
     );
-    return sent;
   } catch (e) {
     console.error("[email event]", e);
-    return false;
+    return { status: "failed", error: e instanceof Error ? e.message : "Unknown error" };
   }
 }
 

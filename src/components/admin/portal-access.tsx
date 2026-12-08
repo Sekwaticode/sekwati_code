@@ -61,6 +61,11 @@ function NewPassword({ state }: { state: PortalState }) {
           ? "Login ready and emailed to the client. You can also copy the details below. The password won't be shown again."
           : "Login ready. Send these details to the client. The password won't be shown again."}
       </p>
+      {state.emailError && (
+        <p className="rounded border border-amber-200 bg-amber-50 p-2 text-amber-900">
+          The email wasn&apos;t sent: {state.emailError}. Copy the message below and send it yourself.
+        </p>
+      )}
       <pre className="whitespace-pre-wrap rounded bg-white p-3 font-mono text-xs">{message}</pre>
       <Button
         type="button"

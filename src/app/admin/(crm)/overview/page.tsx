@@ -7,7 +7,7 @@ import { FollowUpList, type FollowUpRow } from "@/components/admin/follow-ups";
 import { formatDay } from "@/lib/portal/types";
 import { isOverdue, todayISO, type BillingDoc } from "@/lib/billing/types";
 
-export default async function AdminHome() {
+export default async function CrmOverview() {
   const supabase = createClient();
   const { data } = await supabase
     .from("contacts")
