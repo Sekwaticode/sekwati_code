@@ -19,8 +19,8 @@ export const Projects = () => {
         <div className="section-heading">
           <h2 className="section-title">Selected Work</h2>
           <p className="section-description mt-5">
-            Stores, booking platforms and business websites we have designed
-            and built. Open any project for the full story.
+            Brands and websites we have designed and built for South African
+            businesses. Open any project for the full story.
           </p>
         </div>
 

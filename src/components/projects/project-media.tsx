@@ -22,7 +22,12 @@ export function LogoPanel({
       style={{ background: logo.background }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={logo.src} alt="" className="h-auto max-h-[70%] w-[62%] object-contain" />
+      <img
+        src={logo.src}
+        alt=""
+        className="h-auto max-h-[70%] object-contain"
+        style={{ width: `${(logo.width ?? 0.62) * 100}%` }}
+      />
     </div>
   );
 }

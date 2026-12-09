@@ -1,17 +1,14 @@
 /**
- * Projects shown in the landing-page "Selected work" grid and on each
+ * Client projects shown in the /projects "Selected work" grid and on each
  * /projects/[slug] case-study page.
  *
- * PLACEHOLDER CONTENT: these entries are stand-ins modelled on the kinds of
- * businesses in the testimonials. Replace them with real projects before
- * going live.
+ * Media, in order of preference: a `video` (short, silent, looping clip,
+ * ideally < 3 MB, 1280px wide, H.264 .mp4 in /public/projects/, with a
+ * `poster` still), a `logo` on the brand colour (the card and the cover show
+ * the same logo panel, so the card appears to grow into the page), a
+ * `poster`, or else an animated gradient built from `palette`.
  *
- * Media: drop a short, silent, looping clip (ideally < 3 MB, 1280px wide,
- * H.264 .mp4) in /public/projects/ and set `video: "/projects/<file>.mp4"`.
- * Add a `poster` still for the first frame. With neither set, the card shows
- * an animated gradient built from `palette`.
- *
- * The first project in the list gets the large 2×2 tile on the landing page.
+ * The first project in the list gets the large 2×2 tile.
  */
 
 export type Project = {
@@ -45,7 +42,16 @@ export type Project = {
    * The client's logo for the grid card, centred on its brand colour. Used
    * when there is no video; takes the place of the poster or gradient.
    */
-  logo?: { src: string; background: string };
+  logo?: {
+    src: string;
+    background: string;
+    /**
+     * The logo's width as a share of its panel, the same on the card and the
+     * cover (default 0.62, for wide horizontal logos). Use less for taller
+     * logos so they still fit the cover's wide photo strip.
+     */
+    width?: number;
+  };
   /** A full-width brand image (16:9) shown under the project details. */
   banner?: { src: string; alt: string };
   video?: string;
@@ -91,50 +97,61 @@ export const projects: Project[] = [
     liveUrl: "https://jabulacranehire.netlify.app/",
   },
   {
-    slug: "crumb-collective",
-    name: "Crumb Collective",
-    category: "Online ordering",
-    tagline: "Custom cake orders and delivery slots, online",
-    client: "Crumb Collective Bakery",
-    year: "2025",
-    services: ["E-commerce store", "Custom order forms", "Delivery scheduling"],
-    stack: ["Next.js", "Supabase", "Yoco"],
-    intro:
-      "A small bakery was taking every order over WhatsApp. They needed a site where customers could order, customise and pay without a back-and-forth.",
-    challenge:
-      "Custom cakes come with dozens of options, and every order has to fit the kitchen's capacity and the delivery routes for the day.",
-    solution:
-      "A guided cake builder collects every detail up front, and a delivery calendar only offers slots the bakery can actually fill. Payments are taken at checkout.",
-    outcomes: [
-      "Orders arrive complete, with nothing to chase",
-      "Delivery days that never overbook",
-      "Payment taken before baking starts",
+    slug: "surface-company",
+    name: "Surface Company",
+    category: "Brand & Website",
+    tagline: "A floor-tile brand and a website for specialist flooring",
+    client: "Surface Company",
+    year: "2026",
+    services: [
+      "Logo and emblem",
+      "Brand guidelines",
+      "Business website",
+      "Stationery and vehicle graphics",
     ],
-    palette: ["#E1CD86", "#F2A65A", "#7A3E1D"],
-    headline: ["Crumb", "Collective"],
+    stack: ["Next.js"],
+    intro:
+      "Surface Company lays and restores specialist floors across South Africa: epoxy and resin, PU, polished concrete, terrazzo, decorative finishes, sealing and refurbishment. They needed an identity and a website that look as professional as the floors they put down.",
+    challenge:
+      "Flooring contractors tend to look alike. The brand had to be recognisable from the street and simple enough to embroider and stamp, and the website had to explain eight different flooring systems without overwhelming a client who just wants a better floor.",
+    solution:
+      "We designed an emblem that is itself a floor tile: a square cut along 45° lines into slabs, separated by white grout and held in a bold frame, with colour blocking taken from Ndebele mural painting. Around it we built a full kit, from logo versions and a six-colour palette to the business card, site sign and branded van. The website carries the brand online: every flooring system, before-and-after resurfacing, the industries served, a four-step process from assessment to final finish, and quote requests by form or WhatsApp.",
+    outcomes: [
+      "A logo that reads as flooring at a glance",
+      "Every flooring system explained on one site",
+      "Quote requests straight from the site or WhatsApp",
+    ],
+    palette: ["#D7262E", "#1F4FB0", "#111111"],
+    headline: ["Surface Company", "laid like tile"],
+    logo: { src: "/projects/surface-company/logo.svg", background: "#111111" },
+    liveUrl: "https://surfacecompany.co.za/",
   },
   {
-    slug: "serenity-spa",
-    name: "Serenity Spa",
-    category: "Booking platform",
-    tagline: "Bookings with deposits, so the diary stays full",
-    client: "Serenity Day Spa",
-    year: "2024",
-    services: ["Booking platform", "Deposits", "Staff scheduling"],
-    stack: ["Next.js", "Supabase", "Paystack"],
+    slug: "the-virtual-boardroom-sa",
+    name: "The Virtual Boardroom SA",
+    category: "Website",
+    tagline: "Where strategy meets success",
+    client: "The Virtual Boardroom SA",
+    year: "2026",
+    services: ["Landing page", "Quote request form", "Brand system"],
+    // Fill in what the site is built with; the "Built with" line stays hidden while this is empty
+    stack: [],
     intro:
-      "A beauty spa was losing hours every week to no-shows and phone tag. They wanted clients to book and secure appointments on their own.",
+      "The Virtual Boardroom SA offers virtual business support across South Africa: virtual assistance, finance, recruitment, branding and IT, travel, social media, mentorship, events and consulting.",
     challenge:
-      "Treatments vary in length and need specific therapists and rooms, and the spa wanted a deposit on every booking without making checkout feel heavy.",
+      "With so many services under one roof, the site had to stay clear and formal, and turn visitors into conversations rather than leave them browsing.",
     solution:
-      "Clients pick a treatment, see only real availability, and pay a small deposit to confirm. Staff see their day in one schedule.",
+      "We built a landing page in the brand's boardroom black and white, with Archivo type, black service cards and short calls to action: Let's Talk, View Our Services, Get A Free Quote. A quote form collects the details needed to follow up. The design system ties the site to the business card and letterhead.",
     outcomes: [
-      "Clients book and pay without calling",
-      "Deposits that discourage no-shows",
-      "One shared schedule for the whole team",
+      "Every service set out on one clear page",
+      "A free-quote form that brings in enquiries",
+      "Web, card and letterhead that look like one brand",
     ],
-    palette: ["#BBCB92", "#71C2EF", "#1F4D46"],
-    headline: ["Serenity Spa", "fully booked"],
+    palette: ["#292524", "#78716C", "#000000"],
+    headline: ["The Virtual", "Boardroom SA"],
+    // The monogram logo is tall, so it takes a smaller share of the panel to fit the cover's strip
+    logo: { src: "/projects/the-virtual-boardroom-sa/logo.png", background: "#000000", width: 0.3 },
+    liveUrl: "https://virtualboardroomsa.netlify.app/",
   },
 ];
 
