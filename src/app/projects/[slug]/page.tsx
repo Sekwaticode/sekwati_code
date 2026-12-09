@@ -7,9 +7,10 @@ import { CallToAction } from "@/sections/CallToAction";
 import { Footer } from "@/sections/Footer";
 import { getNextProject, getProject, projects, transitionName } from "@/data/projects";
 import CoverBleedHero from "@/components/ui/cover-bleed-hero";
-import walletImage from "@/assets/hero-frame-99.png";
+import walletImage from "@/assets/hero-frame-99.webp";
 import { coverPhotos } from "@/components/projects/cover-photos";
 import { ProjectCard } from "@/components/projects/project-card";
+import { LogoPanel } from "@/components/projects/project-media";
 import { ProjectPageScripts, RenderBlockUntil, RenderMarker } from "@/components/projects/page-scripts";
 import { BackToProjects } from "@/components/projects/back-to-projects";
 
@@ -35,12 +36,14 @@ export default function CaseStudyPage({ params }: Props) {
   if (!project) notFound();
   const next = getNextProject(project.slug);
 
-  const details: [string, string][] = [
-    ["Client", project.client],
-    ["Year", project.year],
-    ["Services", project.services.join(", ")],
-    ["Built with", project.stack.join(", ")],
-  ];
+  const details = (
+    [
+      ["Client", project.client],
+      ["Year", project.year],
+      ["Services", project.services.join(", ")],
+      ["Built with", project.stack.join(", ")],
+    ] as [string, string][]
+  ).filter(([, value]) => value);
 
   return (
     <>
@@ -55,7 +58,10 @@ export default function CaseStudyPage({ params }: Props) {
           id="case-hero"
           className="case-cover relative mx-3 mt-3 overflow-hidden rounded-2xl md:mx-5"
           style={{ "--vt-name": transitionName(project.slug) } as CSSProperties}
+          data-logo={project.logo ? "" : undefined}
         >
+          {/* Fills the letterbox around the logo panel while the card grows into the cover (projects.css) */}
+          {project.logo && <style>{`:root{--vt-logo-bg:${project.logo.background}}`}</style>}
           <CoverBleedHero
             showNav={false}
             line1={project.headline[0]}
@@ -63,10 +69,13 @@ export default function CaseStudyPage({ params }: Props) {
             body={project.tagline}
             ctaLabel="Read the story"
             ctaHref="#story"
-            product={walletImage.src}
+            // With a logo, the cover shows the same panel as the grid card, so the card looks
+            // like it simply grows; the wallet cut-out would sit on top of the logo, so it goes.
+            product={project.logo ? "" : walletImage.src}
             productAlt="A black wallet holding payment cards"
             productRatio={1}
             photos={coverPhotos(project)}
+            panel={project.logo ? <LogoPanel logo={project.logo} /> : undefined}
             height="max(560px, calc(100svh - 150px))"
           />
 
@@ -93,6 +102,20 @@ export default function CaseStudyPage({ params }: Props) {
                 </div>
               ))}
             </dl>
+
+            {project.banner && (
+              <figure className="mt-12 overflow-hidden rounded-2xl border border-black/10">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={project.banner.src}
+                  alt={project.banner.alt}
+                  width={1920}
+                  height={1080}
+                  loading="lazy"
+                  className="block h-auto w-full"
+                />
+              </figure>
+            )}
 
             <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-16">
               <section>

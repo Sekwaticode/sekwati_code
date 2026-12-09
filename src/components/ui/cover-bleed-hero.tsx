@@ -53,6 +53,8 @@ export type CoverBleedHeroProps = {
   productRatio?: number
   /** Wide photos (about 3:2). Clicking the product steps through them. */
   photos?: { src: string; alt: string }[]
+  /** Shown in the photo area in place of the photos, e.g. a client's logo panel. */
+  panel?: React.ReactNode
   paper?: string
   ink?: string
   height?: string | number
@@ -132,6 +134,7 @@ export default function CoverBleedHero({
     { src: IMG + "table.webp", alt: "Leaf shadows across a green tabletop" },
     { src: IMG + "lights.webp", alt: "String lights over a dark garden" },
   ],
+  panel,
   paper = "#e7e3d9",
   ink = "#121212",
   height = "100svh",
@@ -222,24 +225,31 @@ export default function CoverBleedHero({
       </div>
 
       <div className="cbh-photo cbh-reveal" style={{ ["--d" as string]: "1.75s" }}>
-        <div className="cbh-shift">
-          {photos.map((p, i) => (
-            <img key={p.src} src={p.src} alt={i === shot ? p.alt : ""} aria-hidden={i !== shot} data-on={i === shot} width={1600} height={1067} draggable={false} />
-          ))}
-        </div>
-        <span className="cbh-flash" key={flash} data-k={flash ? flash : undefined} aria-hidden />
-        <span className="cbh-count" aria-live="polite">{String(shot + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}</span>
+        {panel ?? (
+          <>
+            <div className="cbh-shift">
+              {photos.map((p, i) => (
+                <img key={p.src} src={p.src} alt={i === shot ? p.alt : ""} aria-hidden={i !== shot} data-on={i === shot} width={1600} height={1067} draggable={false} />
+              ))}
+            </div>
+            <span className="cbh-flash" key={flash} data-k={flash ? flash : undefined} aria-hidden />
+            <span className="cbh-count" aria-live="polite">{String(shot + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}</span>
+          </>
+        )}
       </div>
 
-      <button type="button" className="cbh-cam cbh-drop" style={{ ["--d" as string]: "1.4s" }} onClick={snap} aria-label="Take the next photo">
-        <span className="cbh-cam-move">
-          <span className="cbh-cam-bob">
-            <span className="cbh-cam-kick">
-              <img src={product} alt={productAlt} width={Math.round(720 * Math.min(1, productRatio))} height={Math.round(720 / Math.max(1, productRatio))} draggable={false} />
+      {/* An empty product (product="") leaves the cut-out out, e.g. when it would cover a logo panel */}
+      {product && (
+        <button type="button" className="cbh-cam cbh-drop" style={{ ["--d" as string]: "1.4s" }} onClick={snap} aria-label="Take the next photo">
+          <span className="cbh-cam-move">
+            <span className="cbh-cam-bob">
+              <span className="cbh-cam-kick">
+                <img src={product} alt={productAlt} width={Math.round(720 * Math.min(1, productRatio))} height={Math.round(720 / Math.max(1, productRatio))} draggable={false} />
+              </span>
             </span>
           </span>
-        </span>
-      </button>
+        </button>
+      )}
     </section>
   )
 }

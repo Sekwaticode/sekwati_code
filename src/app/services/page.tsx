@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Header } from "@/sections/Header";
 import { LogoTicker } from "@/sections/LogoTicker";
-import { Pricing } from "@/sections/Pricing";
 import { ProjectProcess } from "@/sections/ProjectProcess";
-import { CallToAction } from "@/sections/CallToAction";
+import { Pricing } from "@/sections/Pricing";
 import FAQs from "@/components/ui/faqs-component";
+import { CallToAction } from "@/sections/CallToAction";
+import Contact from "@/components/ui/contact-01";
 import { Footer } from "@/sections/Footer";
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default function ServicesPage() {
       <Pricing />
       <FAQs />
       <CallToAction />
+      <Contact />
       <Footer />
     </>
   );

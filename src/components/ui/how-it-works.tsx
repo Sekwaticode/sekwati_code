@@ -3,13 +3,10 @@
 import React from "react";
 import { LazyMotion, domAnimation, m } from "motion/react";
 
-type ColorTheme = "orange" | "blue" | "purple";
-
 interface CardProps {
   number: string;
   title: string;
   description: string;
-  colorTheme?: ColorTheme;
   className?: string;
   rotate?: string;
   style?: React.CSSProperties;
@@ -34,35 +31,25 @@ const Pin = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const BG_COLORS: Record<ColorTheme, string> = {
-  orange: "bg-orange-50",
-  blue: "bg-blue-50",
-  purple: "bg-lime-50",
-};
-const TEXT_COLORS: Record<ColorTheme, string> = {
-  orange: "text-orange-500",
-  blue: "text-blue-600",
-  purple: "text-lime-700",
-};
-const BORDER_COLORS: Record<ColorTheme, string> = {
-  orange: "border-orange-100",
-  blue: "border-blue-100",
-  purple: "border-lime-200",
+// One theme for every step, in the site's lime (#4D7C0F is lime-700, the heading gradient's end)
+const THEME = {
+  bg: "bg-lime-50",
+  text: "text-lime-700",
+  border: "border-lime-200",
 };
 
 const Card = ({
   number,
   title,
   description,
-  colorTheme = "blue",
   className = "",
   rotate = "",
   style,
   colors: customColors,
 }: CardProps) => {
-  const bgColor = customColors?.bg || BG_COLORS[colorTheme];
-  const textColor = customColors?.text || TEXT_COLORS[colorTheme];
-  const borderColor = customColors?.border || BORDER_COLORS[colorTheme];
+  const bgColor = customColors?.bg || THEME.bg;
+  const textColor = customColors?.text || THEME.text;
+  const borderColor = customColors?.border || THEME.border;
 
   return (
     <div
@@ -97,7 +84,6 @@ const Card = ({
 export interface Step {
   title: string;
   description: string;
-  colorTheme?: ColorTheme;
   colors?: {
     bg: string;
     text: string;
@@ -159,19 +145,16 @@ const DEFAULT_FEATURES: Step[] = [
     title: "Create Account",
     description:
       "Sign up in minutes. Enter your details and verify your email to get started.",
-    colorTheme: "orange",
   },
   {
     title: "Verify Identity",
     description:
       "Complete your profile verification to ensure secure transactions and compliance.",
-    colorTheme: "blue",
   },
   {
     title: "Select Plan",
     description:
       "Choose from a variety of plans tailored to your goals.",
-    colorTheme: "purple",
   },
 ];
 
@@ -187,20 +170,9 @@ export default function HowItWorks({
   return (
     <LazyMotion features={domAnimation}>
       <div
-        className={`bg-white max-lg:pt-10 max-lg:pb-[100px] lg:py-20 px-8 relative overflow-hidden ${className}`}
+        // Transparent so the page's own background runs straight through this section
+        className={`max-lg:pt-10 max-lg:pb-[100px] lg:py-20 px-8 relative overflow-hidden ${className}`}
       >
-        {/* Notebook-paper lines */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-[0.08]"
-          style={{
-            backgroundImage: "linear-gradient(#000 1px, transparent 1px)",
-            backgroundSize: "100% 32px",
-            marginTop: "4px",
-          }}
-        />
-        <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r" />
-        <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l" />
-
         <div className="max-w-6xl mx-auto relative z-10">
           <div
             className="relative w-full max-w-[1000px] mx-auto flex flex-col space-y-8 lg:space-y-0 lg:block h-auto lg:h-[var(--lg-height)]"
@@ -239,7 +211,6 @@ export default function HowItWorks({
                   number={String(index + 1).padStart(2, "0")}
                   title={step.title}
                   description={step.description}
-                  colorTheme={step.colorTheme || "blue"}
                   colors={step.colors}
                   rotate={position.rotate}
                   className={position.className}

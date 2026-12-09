@@ -8,7 +8,7 @@ const faqItems = [
     {
         id: 'item-1',
         question: 'Which package is right for my business?',
-        answer: 'The Enterprise Website (R5,000) suits businesses that need a professional multi-page site. The E-Commerce Site (R10,000) is for selling products online, and the Booking Website (R20,000) is for businesses that take appointments. Not sure? Send us a message and we will recommend one.',
+        answer: 'The Website (R5,000) suits businesses that need a professional multi-page site. E-Commerce (R10,000) is for selling products online, and the Custom CRM (R25,000) brings your clients, sales, projects and billing into one system. Custom web apps and mobile apps are quoted after a free discovery call. Not sure? Send us a message and we will recommend one.',
     },
     {
         id: 'item-2',
@@ -23,12 +23,12 @@ const faqItems = [
     {
         id: 'item-4',
         question: 'Can I manage my own products or content?',
-        answer: 'The E-Commerce and Booking packages include an admin panel with a secure login and a content management system, so you can update products, services and content yourself.',
+        answer: 'The E-Commerce, Custom CRM and Custom Web App packages include an admin panel with a secure login and a content management system, so you can update products, services and content yourself.',
     },
     {
         id: 'item-5',
-        question: 'Can I get a mobile app with my booking website?',
-        answer: 'Yes. A mobile app can be added to the Booking Website package for an extra R10,000.',
+        question: 'Can I get a mobile app?',
+        answer: 'Yes. We build apps for iOS and Android that connect to your website or CRM. Every app is different, so we quote it after a free discovery call.',
     },
     {
         id: 'item-6',

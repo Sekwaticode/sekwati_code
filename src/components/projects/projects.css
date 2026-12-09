@@ -33,6 +33,27 @@
   view-transition-class: film;
 }
 
+/* ---------- Logo projects: the card's logo panel simply grows ----------
+   The card and the cover's photo area show the same LogoPanel (logo centred,
+   its width a share of the panel). Snapshots are normally cropped to fill
+   the morphing box ("cover"), which would cut the logo off while the box is
+   still card-shaped. Fitting them instead ("contain") keeps the whole logo
+   in view and scales it smoothly from the card's size to the cover's; the
+   group's brand-colour background fills the space around it. */
+.project-card[data-logo],
+.case-cover[data-logo] .cbh-photo {
+  view-transition-class: film logo;
+}
+
+::view-transition-group(.film.logo) {
+  background: var(--vt-logo-bg, #17191c);
+}
+
+::view-transition-old(.film.logo),
+::view-transition-new(.film.logo) {
+  object-fit: contain;
+}
+
 /* The cover normally wipes its photo in after a delay. When the page was
    reached through the card transition the photo must already be there for
    the card to grow into: page-scripts.tsx turns that wipe off on arrival. */

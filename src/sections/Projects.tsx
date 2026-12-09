@@ -24,7 +24,14 @@ export const Projects = () => {
           </p>
         </div>
 
-        <div id="projects-grid" className="projects-home mt-12 grid grid-cols-1 gap-3 md:h-[min(calc(100svh-140px),820px)] md:min-h-[600px] md:grid-cols-3 md:grid-rows-3">
+        {/* The featured tile spans two rows; with only two others they fill the column
+            beside it, so the grid is two rows tall instead of leaving the third empty. */}
+        <div
+          id="projects-grid"
+          className={`projects-home mt-12 grid grid-cols-1 gap-3 md:h-[min(calc(100svh-140px),820px)] md:min-h-[600px] md:grid-cols-3 ${
+            rest.length <= 2 ? "md:grid-rows-2" : "md:grid-rows-3"
+          }`}
+        >
           <ProjectCard
             project={featured}
             featured

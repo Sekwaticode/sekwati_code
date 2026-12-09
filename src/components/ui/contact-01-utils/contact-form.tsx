@@ -24,9 +24,11 @@ import { Textarea } from "@/components/ui/textarea";
 const WHATSAPP_NUMBER = "27696731098";
 
 const services = [
-  "Enterprise Website",
-  "E-Commerce Site",
-  "Booking Website",
+  "Website",
+  "E-Commerce",
+  "Custom CRM",
+  "Custom Web App",
+  "Mobile App",
   "Landing Page",
   "Something else",
 ];

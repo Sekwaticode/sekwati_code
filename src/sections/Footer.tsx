@@ -5,34 +5,10 @@ import SocialLinkedIn from "@/assets/social-linkedin.svg";
 import SocialPin from "@/assets/social-pin.svg";
 import SocialYoutube from "@/assets/social-youtube.svg";
 import { WordmarkFooter, type FooterColumn } from "@/components/ui/wordmark-footer";
+import { siteNav } from "@/data/site-nav";
 
-// The same groups as the header menu.
-const columns: FooterColumn[] = [
-  {
-    title: "Company",
-    links: [
-      { label: "Home", href: "/" },
-      { label: "About", href: "/about" },
-      { label: "Projects", href: "/#projects" },
-      { label: "Testimonials", href: "/testimonials" },
-    ],
-  },
-  {
-    title: "Services",
-    links: [
-      { label: "Services & Pricing", href: "/services" },
-      { label: "How it works", href: "/services#How-It-Works" },
-      { label: "Pricing plans", href: "/services#Pricing" },
-    ],
-  },
-  {
-    title: "Get in touch",
-    links: [
-      { label: "Contact us", href: "/contact" },
-      { label: "Client portal", href: "/portal/login" },
-    ],
-  },
-];
+// The same groups as the header menu (see src/data/site-nav.ts).
+const columns: FooterColumn[] = siteNav.map(({ label, links }) => ({ title: label, links }));
 
 export const Footer = () => {
   return (
@@ -41,7 +17,7 @@ export const Footer = () => {
       name="SekwatiCode"
       legalName="SekwatiCode, Inc. All rights reserved."
       year={new Date().getFullYear()}
-      description="Business websites, online stores and booking platforms, designed and built to bring you customers."
+      description="Websites, online stores, custom CRMs, web apps and mobile apps, designed and built to grow your business."
       columns={columns}
       className="border-t border-black/10 bg-white text-[#010D3E] [--muted-foreground:229_30%_35%]"
       style={{ "--wordmark-color": "#4D7C0F" } as CSSProperties}

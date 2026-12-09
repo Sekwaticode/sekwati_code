@@ -1,10 +1,12 @@
 "use client";
 import ArrowRight from "@/assets/arrow-right.svg";
-import rocketImage from "@/assets/cta-frame-12.png";
-import manHalfMoon from "@/assets/cta-frame-11.png";
+import rocketImage from "@/assets/cta-frame-12.webp";
+import manHalfMoon from "@/assets/cta-frame-11.webp";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+
+const MotionImage = motion(Image);
 
 export const CallToAction = () => {
   const sectionRef = useRef(null);
@@ -29,20 +31,20 @@ export const CallToAction = () => {
             through expertly crafted web solutions tailored to your business
             goals!
           </p>
-          <motion.img
-            src={rocketImage.src}
+          <MotionImage
+            src={rocketImage}
             alt=""
-            width={240}
-            className="hidden lg:block absolute -left-[340px] -top-[90px] w-[240px]"
+            sizes="240px"
+            className="hidden lg:block absolute -left-[340px] -top-[90px] w-[240px] h-auto"
             style={{
               translateX,
             }}
           />
-          <motion.img
-            src={manHalfMoon.src}
+          <MotionImage
+            src={manHalfMoon}
             alt=""
-            width={240}
-            className="hidden lg:block absolute -right-[300px] -top-[10px] w-[240px]"
+            sizes="240px"
+            className="hidden lg:block absolute -right-[300px] -top-[10px] w-[240px] h-auto"
             style={{
               translateY,
             }}

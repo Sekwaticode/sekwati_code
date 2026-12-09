@@ -38,6 +38,7 @@ export function ProjectCard({
       )}
       style={lateName ? undefined : ({ viewTransitionName: name } as CSSProperties)}
       data-vt-name={lateName ? name : undefined}
+      data-logo={project.logo ? "" : undefined}
     >
       <ProjectMedia
         project={project}

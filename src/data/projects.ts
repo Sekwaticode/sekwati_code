@@ -41,6 +41,13 @@ export type Project = {
    * steps through them. Without any, the cover uses gradients from `palette`.
    */
   photos?: { src: string; alt: string }[];
+  /**
+   * The client's logo for the grid card, centred on its brand colour. Used
+   * when there is no video; takes the place of the poster or gradient.
+   */
+  logo?: { src: string; background: string };
+  /** A full-width brand image (16:9) shown under the project details. */
+  banner?: { src: string; alt: string };
   video?: string;
   poster?: string;
   liveUrl?: string;
@@ -48,27 +55,40 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "bloom-and-thread",
-    name: "Bloom & Thread",
-    category: "E-commerce",
-    tagline: "An online boutique that feels like the shop floor",
-    client: "Bloom & Thread Boutique",
-    year: "2025",
-    services: ["E-commerce store", "Brand-led design", "Inventory backend"],
-    stack: ["Next.js", "Supabase", "PayFast"],
-    intro:
-      "A fashion boutique with a loyal walk-in following wanted an online store that carried the same personality as the physical shop, without giving up an easy way to manage stock.",
-    challenge:
-      "Off-the-shelf themes made the brand look like every other store. The owners also needed to add new pieces, sizes and colourways themselves, often several times a week.",
-    solution:
-      "We designed an editorial storefront around large product imagery and short, styled collections, and built a simple inventory backend so the team can publish new arrivals in minutes.",
-    outcomes: [
-      "A storefront that matches the boutique's look and tone",
-      "Stock, sizes and collections managed in-house",
-      "A checkout built for mobile shoppers",
+    slug: "jabula-crane-hire",
+    name: "Jabula Crane Hire",
+    category: "Brand & Website",
+    tagline: "Lifting your project to the next level",
+    client: "Jabula Crane Hire",
+    year: "2026",
+    services: [
+      "Brand identity",
+      "Business website",
+      "Social media banners",
+      "Email signatures",
+      "Document templates",
     ],
-    palette: ["#C6FF00", "#E1CD86", "#2E4A0A"],
-    headline: ["Bloom & Thread", "online, in style"],
+    // Fill in what the site is built with; the "Built with" line stays hidden while this is empty
+    stack: [],
+    intro:
+      "Jabula Crane Hire hires out mobile cranes, telehandlers and forklifts across Mpumalanga. They needed a brand and a website that look as dependable as the machines they send to site.",
+    challenge:
+      "A trade business is judged on first impressions: the quote, the invoice, the email and the website all have to look like they come from the same professional outfit.",
+    solution:
+      "We designed the JCH logo in three lockups, a charcoal-and-orange palette and the tagline “Lifting your project to the next level.” We then carried it across the website, social media covers, email signatures, and letterhead, quotation, invoice and delivery-note templates.",
+    outcomes: [
+      "One recognisable brand, from site signage to invoices",
+      "A website showing the cranes, telehandlers and forklifts for hire",
+      "Ready-made templates for quotes, invoices and deliveries",
+    ],
+    palette: ["#F7802F", "#2B2B2B", "#17191C"],
+    headline: ["Jabula Crane", "Hire, lifted"],
+    logo: { src: "/projects/jabula-crane-hire/logo.svg", background: "#17191C" },
+    banner: {
+      src: "/projects/jabula-crane-hire/banner.webp",
+      alt: "Jabula Crane Hire banner: “Lifting your project to the next level” beside the JCH logo",
+    },
+    liveUrl: "https://jabulacranehire.netlify.app/",
   },
   {
     slug: "crumb-collective",
@@ -115,75 +135,6 @@ export const projects: Project[] = [
     ],
     palette: ["#BBCB92", "#71C2EF", "#1F4D46"],
     headline: ["Serenity Spa", "fully booked"],
-  },
-  {
-    slug: "ridgeline-roofing",
-    name: "Ridgeline Roofing",
-    category: "Business website",
-    tagline: "A trades website that turns visits into quotes",
-    client: "Ridgeline Roofing",
-    year: "2024",
-    services: ["Business website", "Quote requests", "Local SEO"],
-    stack: ["Next.js", "Vercel"],
-    intro:
-      "A roofing company relied entirely on word of mouth. They needed a professional online home that fit their budget and made it easy to ask for a quote.",
-    challenge:
-      "Most of their customers search on a phone, often during an emergency, and need to reach someone fast.",
-    solution:
-      "A fast, mobile-first site with clear services, a gallery of completed jobs and a short quote form that lands straight in the owner's inbox.",
-    outcomes: [
-      "A credible first impression for new customers",
-      "Quote requests in two taps on mobile",
-      "Completed jobs on show as proof of work",
-    ],
-    palette: ["#71C2EF", "#3BFFFF", "#0B2A4A"],
-    headline: ["Ridgeline", "Roofing"],
-  },
-  {
-    slug: "verdant-skin",
-    name: "Verdant Skin",
-    category: "E-commerce",
-    tagline: "A calm, quick checkout for organic skincare",
-    client: "Verdant Skincare",
-    year: "2024",
-    services: ["E-commerce store", "Mobile optimisation", "Checkout"],
-    stack: ["Next.js", "Supabase", "PayFast"],
-    intro:
-      "An organic skincare brand had outgrown its marketplace listing and wanted a store of its own with a checkout as clean as its products.",
-    challenge:
-      "Most of their customers arrive from social media on a phone, so every extra step at checkout cost them sales.",
-    solution:
-      "A light, ingredient-led storefront with a one-page checkout tuned for mobile, plus product pages that answer the usual questions before they're asked.",
-    outcomes: [
-      "A brand-owned store, off the marketplace",
-      "A one-page mobile checkout",
-      "Product pages that answer questions up front",
-    ],
-    palette: ["#BBCB92", "#E1CD86", "#2E4A2A"],
-    headline: ["Verdant Skin", "calm checkout"],
-  },
-  {
-    slug: "northbound-logistics",
-    name: "Northbound Logistics",
-    category: "Corporate website",
-    tagline: "A multipage site for a growing logistics firm",
-    client: "Northbound Logistics",
-    year: "2023",
-    services: ["Multipage website", "Brand refresh", "Content structure"],
-    stack: ["Next.js", "Vercel"],
-    intro:
-      "A logistics company needed a site that could present its services, team and track record to corporate clients and tender panels.",
-    challenge:
-      "Years of services, certifications and case histories had to be organised into something a busy procurement team could scan quickly.",
-    solution:
-      "We restructured their content into clear service pages, a team section and a portfolio of past contracts, wrapped in a modern, confident design.",
-    outcomes: [
-      "Services and credentials easy to find",
-      "A portfolio ready to share with tender panels",
-      "Built and launched on the agreed deadline",
-    ],
-    palette: ["#3BFFFF", "#71C2EF", "#151A3A"],
-    headline: ["Northbound", "Logistics"],
   },
 ];
 

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Header } from "@/sections/Header";
 import { ProductShowcase } from "@/sections/ProductShowcase";
-import { CallToAction } from "@/sections/CallToAction";
+import { LogoTicker } from "@/sections/LogoTicker";
+import { Testimonials } from "@/sections/Testimonials";
 import FAQs from "@/components/ui/faqs-component";
-
+import { CallToAction } from "@/sections/CallToAction";
+import Contact from "@/components/ui/contact-01";
 import { Footer } from "@/sections/Footer";
 
 export const metadata: Metadata = {
@@ -15,8 +17,11 @@ export default function AboutPage() {
     <>
       <Header />
       <ProductShowcase />
-      <FAQs/>
+      <LogoTicker />
+      <Testimonials />
+      <FAQs />
       <CallToAction />
+      <Contact />
       <Footer />
     </>
   );

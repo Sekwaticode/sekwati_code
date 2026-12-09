@@ -2,37 +2,8 @@
 
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import CardNav, { type CardNavItem } from "@/components/ui/card-nav";
-
-const navItems: CardNavItem[] = [
-  {
-    label: "Company",
-    description: "Who we are, and what our clients say about working with us.",
-    links: [
-      { label: "Home", href: "/" },
-      { label: "About", href: "/about" },
-      { label: "Projects", href: "/#projects" },
-      { label: "Testimonials", href: "/testimonials" },
-    ],
-  },
-  {
-    label: "Services",
-    description: "Business websites, e-commerce stores and booking platforms.",
-    links: [
-      { label: "Services & Pricing", href: "/services" },
-      { label: "How it works", href: "/services#How-It-Works" },
-      { label: "Pricing plans", href: "/services#Pricing" },
-    ],
-  },
-  {
-    label: "Get in touch",
-    description: "Start a new project, or manage an existing one in your portal.",
-    links: [
-      { label: "Contact us", href: "/contact" },
-      { label: "Client portal", href: "/portal/login" },
-    ],
-  },
-];
+import CardNav from "@/components/ui/card-nav";
+import { siteNav } from "@/data/site-nav";
 
 export const Header = () => {
   return (
@@ -62,7 +33,7 @@ export const Header = () => {
           logo={<img src="/brand/logo-horizontal.svg" alt="" width={110} height={40} />}
           logoAlt="Sekwaticode home"
           logoHref="/"
-          items={navItems}
+          items={siteNav}
           cta={{ label: "Start a project", href: "/contact" }}
           linkComponent={Link}
           theme="dark"

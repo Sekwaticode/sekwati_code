@@ -1,22 +1,25 @@
 "use client";
 
+/** Pages that show the projects grid, so "back" can return to them through history. */
+const GRID_PAGES = ["/", "/projects"];
+
 /**
- * Back to the projects grid. When the visitor came straight from the landing
- * page, go back in history instead: the browser restores their scroll
+ * Back to the projects grid. When the visitor came straight from a page with
+ * the grid, go back in history instead: the browser restores their scroll
  * position, so the card is in view for the hero to shrink back into.
- * Otherwise it's an ordinary link to the section.
+ * Otherwise it's an ordinary link to the projects page.
  */
 export function BackToProjects({ className }: { className?: string }) {
   return (
     <a
-      href="/#projects"
+      href="/projects"
       aria-label="Back to all projects"
       className={className}
       onClick={(event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
         try {
           const from = document.referrer ? new URL(document.referrer) : null;
-          if (from && from.origin === location.origin && from.pathname === "/" && history.length > 1) {
+          if (from && from.origin === location.origin && GRID_PAGES.includes(from.pathname) && history.length > 1) {
             event.preventDefault();
             history.back();
           }

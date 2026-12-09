@@ -1,18 +1,20 @@
 "use client";
 import ArrowIcon from "@/assets/arrow-right.svg";
-import teamIcon from "@/assets/hero-frame-76.png";
-import chipIcon from "@/assets/hero-frame-1.png";
-import robotIcon from "@/assets/hero-frame-12.png";
-import cardsIcon from "@/assets/hero-frame-6.png";
-import walletIcon from "@/assets/hero-frame-99.png";
+import teamIcon from "@/assets/hero-frame-76.webp";
+import chipIcon from "@/assets/hero-frame-1.webp";
+import robotIcon from "@/assets/hero-frame-12.webp";
+import cardsIcon from "@/assets/hero-frame-6.webp";
+import walletIcon from "@/assets/hero-frame-99.webp";
+import badgeIcon from "@/assets/hero-badge-frame-10.webp";
 import { useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+import Image from "next/image";
 import { Fragment, useCallback, useEffect, useRef } from "react";
 import styles from "./Hero.module.css";
 
 // The five services, in the order they appear in the sentence and in the card
 const SERVICES = [
-{ name: "Web Design", icon: teamIcon },
-{ name: "AI Automation", icon: robotIcon },
+{ name: "Web Design", icon: robotIcon },
+{ name: "AI Automation", icon: teamIcon },
 { name: "Software", icon: chipIcon },
 { name: "E-commerce", icon: walletIcon },
 { name: "Payments", icon: cardsIcon },
@@ -204,8 +206,7 @@ export const Hero = () => {
             <br />
             Built{" "}
             <span className={styles.badge}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={chipIcon.src} alt="" />
+              <Image src={badgeIcon} alt="" sizes="128px" priority />
             </span>{" "}
             To Grow.
           </h1>
@@ -313,8 +314,8 @@ export const Hero = () => {
         <div className={styles.flyers} aria-hidden="true">
           {SERVICES.map((s, i) => (
             <div key={s.name} ref={collect(flyers, i)} className={styles.flyer}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.icon.src} alt="" />
+              {/* Largest on screen at the start, when five share the viewport width */}
+              <Image src={s.icon} alt="" fill sizes="(max-width: 800px) 20vw, 16vw" priority />
             </div>
           ))}
         </div>

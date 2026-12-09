@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ChatWidget } from "@/components/chat-widget";
 import { twMerge } from "tailwind-merge";
 
-const dmSans = DM_Sans({ subsets: ["latin"] });
+// DM Sans (variable, Latin) stored in the repo rather than fetched from Google
+// Fonts at build time, so builds and dev compiles don't depend on that download.
+const dmSans = localFont({
+  src: "../assets/fonts/dm-sans-latin-var.woff2",
+  weight: "100 1000",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Sekwaticode | Web Development for Businesses",

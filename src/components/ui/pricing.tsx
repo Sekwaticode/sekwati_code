@@ -42,9 +42,17 @@ export default function Pricing({
           </div>
         )}
         {plans !== false && plans.length > 0 && (
-          <div className="mx-auto grid w-full grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          // Flex rather than grid so a short last row (e.g. 2 of 5) sits centred
+          <div className="mx-auto flex w-full flex-wrap justify-center gap-8">
             {plans.map((plan) => (
-              <PricingColumn key={plan.name} {...plan} />
+              <PricingColumn
+                key={plan.name}
+                {...plan}
+                className={cn(
+                  "w-full md:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)]",
+                  plan.className
+                )}
+              />
             ))}
           </div>
         )}

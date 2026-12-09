@@ -45,20 +45,22 @@
   color: transparent;
 }
 
+/* The robot in the headline: shown as-is, about cap height, keeping its own proportions */
 .badge {
   display: inline-block;
-  width: 0.82em;
   height: 0.82em;
   margin: 0 0.04em;
-  padding: 0.1em;
   vertical-align: -0.08em;
-  border-radius: 0.16em;
-  background: var(--card);
-  box-shadow: 0 0.12em 0.25em rgba(0, 0, 0, 0.18);
-  transform: rotate(-4deg);
 }
 
-.badge img,
+.badge img {
+  display: block;
+  height: 100%;
+  width: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 .flyer img {
   display: block;
   width: 100%;

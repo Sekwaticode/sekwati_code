@@ -1,10 +1,12 @@
 "use client";
-import productImage from "@/assets/showcase-frame-91.png";
-import astronautImage from "@/assets/showcase-frame-94.png";
-import handImage from "@/assets/showcase-frame-79.png";
+import productImage from "@/assets/showcase-frame-91.webp";
+import astronautImage from "@/assets/showcase-frame-94.webp";
+import handImage from "@/assets/showcase-frame-79.webp";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+
+const MotionImage = motion(Image);
 
 export const ProductShowcase = () => {
   const sectionRef = useRef(null);
@@ -46,29 +48,28 @@ export const ProductShowcase = () => {
         </div>
         {/* Image column */}
         <div className="relative mx-auto w-full max-w-[520px]">
-          <motion.img
-            src={productImage.src}
+          <MotionImage
+            src={productImage}
             alt=""
-            className="w-full"
+            sizes="(max-width: 768px) 92vw, 520px"
+            className="w-full h-auto"
             style={{
               translateY,
             }} />
-          <motion.img
-            src={astronautImage.src}
+          <MotionImage
+            src={astronautImage}
             alt=""
-            height={160}
-            width={160}
-            className="hidden md:block absolute -right-6 -top-6 w-28 lg:w-40"
+            sizes="160px"
+            className="hidden md:block absolute -right-6 -top-6 w-28 lg:w-40 h-auto"
             style={{
               translateY: astronautY,
             }}
           />
-          <motion.img
-            src={handImage.src}
+          <MotionImage
+            src={handImage}
             alt=""
-            height={150}
-            width={150}
-            className="hidden md:block absolute -left-6 bottom-6 w-24 lg:w-36"
+            sizes="144px"
+            className="hidden md:block absolute -left-6 bottom-6 w-24 lg:w-36 h-auto"
             style={{
               translateY: handY,
             }}

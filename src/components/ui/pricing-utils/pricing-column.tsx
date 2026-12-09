@@ -31,7 +31,8 @@ export interface PricingColumnProps
   name: string;
   icon?: React.ReactNode;
   description: string;
-  price: number;
+  /** Leave out for work that is quoted per project: the card then shows "Request a quote". */
+  price?: number;
   /** Shown before the price. Defaults to "R" (South African rand). */
   currency?: string;
   /** Optional crossed-out price shown next to the current price. */
@@ -104,16 +105,22 @@ export function PricingColumn({
           <p className="text-muted-foreground text-sm">{description}</p>
         </div>
 
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <div className="flex items-baseline gap-1">
-            <span className="text-muted-foreground text-2xl font-bold">
-              {currency}
+        <div className="flex min-h-12 flex-wrap items-baseline gap-x-3 gap-y-1">
+          {price === undefined ? (
+            <span className="text-4xl font-bold tracking-tight">
+              Request a quote
             </span>
-            <span className="text-5xl font-bold tracking-tight">
-              {formatPrice(price)}
-            </span>
-          </div>
-          {originalPrice !== undefined && originalPrice > price && (
+          ) : (
+            <div className="flex items-baseline gap-1">
+              <span className="text-muted-foreground text-2xl font-bold">
+                {currency}
+              </span>
+              <span className="text-5xl font-bold tracking-tight">
+                {formatPrice(price)}
+              </span>
+            </div>
+          )}
+          {price !== undefined && originalPrice !== undefined && originalPrice > price && (
             <span className="text-muted-foreground text-lg line-through">
               {currency}
               {formatPrice(originalPrice)}
