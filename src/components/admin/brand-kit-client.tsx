@@ -101,7 +101,7 @@ export function LogoGrid({ logos, filter = false }: { logos: (KitLogo & { url?: 
           ))}
         </div>
       )}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2 lg:grid-cols-3">
         {shown.map((logo) => (
           <div key={logo.preview} className="flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white">
             <div

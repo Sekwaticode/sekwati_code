@@ -56,7 +56,7 @@ export default async function ServicesPage() {
           <thead className="border-b border-neutral-200 bg-neutral-50 text-neutral-500">
             <tr>
               <th className="px-4 py-3 font-medium">Name</th>
-              <th className="px-4 py-3 font-medium">Client</th>
+              <th className="px-4 py-3 font-medium hidden tablet:table-cell">Client</th>
               <th className="px-4 py-3 font-medium">Renews</th>
               <th className="px-4 py-3 font-medium text-right hidden md:table-cell">Cost / Price</th>
               <th className="px-4 py-3 font-medium text-right">Actions</th>
@@ -75,7 +75,7 @@ export default async function ServicesPage() {
               return (
                 <tr key={r.id} className="hover:bg-neutral-50">
                   <td className="px-4 py-3">
-                    <Link href={`/admin/services/${r.id}`} className="font-medium hover:underline">
+                    <Link href={`/admin/services/${r.id}`} className="font-medium hover:underline max-md:break-all">
                       {r.name}
                     </Link>
                     <div className="text-xs text-neutral-500">
@@ -83,8 +83,9 @@ export default async function ServicesPage() {
                       {r.provider ? ` · ${r.provider}` : ""}
                       {r.auto_renew ? " · auto-renews" : ""}
                     </div>
+                    <div className="text-xs text-neutral-500 tablet:hidden">{r.contacts?.name ?? "Own"}</div>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3 hidden tablet:table-cell">
                     {r.contacts ? (
                       <Link href={`/admin/contacts/${r.contacts.id}`} className="hover:underline">
                         {r.contacts.name}
@@ -101,7 +102,7 @@ export default async function ServicesPage() {
                     {r.cost != null ? formatMoney(Number(r.cost)) : "—"} / {r.price != null ? formatMoney(Number(r.price)) : "—"}
                   </td>
                   <td className="px-4 py-3">
-                    <div className="flex justify-end gap-2">
+                    <div className="flex flex-col items-end gap-2 tablet:flex-row tablet:justify-end">
                       {invoiceHref && (
                         <Button variant="outline" size="sm" asChild>
                           <Link href={invoiceHref}>Invoice</Link>
@@ -128,7 +129,7 @@ export default async function ServicesPage() {
         </table>
       </div>
 
-      <section className="rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <h2 className="mb-4 font-medium">Add domain or service</h2>
         <ServiceForm action={createService} contacts={contacts ?? []} submitText="Add" resetOnSuccess />
       </section>

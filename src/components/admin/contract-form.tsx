@@ -33,9 +33,9 @@ export function ContractForm({
   );
 
   return (
-    <form action={formAction} className="space-y-6 rounded-xl border border-neutral-200 bg-white p-6">
+    <form action={formAction} className="space-y-6 rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
       {contacts && (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="contact_id">Client *</Label>
             <select

@@ -105,7 +105,7 @@ export function ClientPicker({
           </div>
         </>
       )}
-      <div className="space-y-1.5 sm:row-span-2">
+      <div className="space-y-1.5 tablet:row-span-2">
         <Label htmlFor="bill_to">Bill to</Label>
         <Textarea
           id="bill_to"
@@ -143,7 +143,7 @@ export function BillingForm({
     <form action={formAction} className="space-y-6">
       <input type="hidden" name="kind" value={kind} />
 
-      <section className="grid gap-4 rounded-xl border border-neutral-200 bg-white p-6 sm:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6 tablet:grid-cols-2">
         <ClientPicker
           contacts={contacts}
           projects={projects}
@@ -164,7 +164,7 @@ export function BillingForm({
       <LineItemsEditor initialItems={defaults.items} initialVat={defaults.vat_rate} initialDiscount={defaults.discount} />
 
       {kind === "invoice" && templates && (
-        <section className="space-y-3 rounded-xl border border-neutral-200 bg-white p-6">
+        <section className="space-y-3 rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
           <label className="flex items-start gap-2 text-sm">
             <input
               type="checkbox"
@@ -198,7 +198,7 @@ export function BillingForm({
         </section>
       )}
 
-      <section className="space-y-1.5 rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="space-y-1.5 rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <Label htmlFor="notes">Notes (shown on the {kind})</Label>
         <Textarea id="notes" name="notes" rows={3} defaultValue={defaults.notes ?? ""} />
       </section>

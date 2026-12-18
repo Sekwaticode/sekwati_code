@@ -37,9 +37,9 @@ export default async function TemplatePage({ params }: { params: { id: string } 
         ← All templates
       </Link>
 
-      <section className="rounded-xl border border-neutral-200 bg-white p-6">
-        <div className="flex items-start justify-between gap-4">
-          <h1 className="text-2xl font-semibold">{template.name}</h1>
+      <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <h1 className="min-w-0 text-2xl font-semibold">{template.name}</h1>
           <DeleteButton
             action={deleteTemplate.bind(null, template.id)}
             name={template.name}

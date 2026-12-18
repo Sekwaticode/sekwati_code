@@ -33,7 +33,7 @@ export function CommentThread({
             <span>·</span>
             <span>{formatDate(item.created_at)}</span>
           </div>
-          <p className="mt-1 whitespace-pre-wrap text-sm">{item.body}</p>
+          <p className="mt-1 whitespace-pre-wrap break-words text-sm">{item.body}</p>
         </li>
       ))}
     </ol>

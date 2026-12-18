@@ -33,7 +33,7 @@ export default async function AdminContractPage({ params }: { params: { id: stri
       </Link>
 
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+        <div className="min-w-0">
           <h1 className="text-2xl font-semibold">{contract.title}</h1>
           <p className="mt-1 text-sm text-neutral-600">
             {contract.contacts && (
@@ -50,7 +50,7 @@ export default async function AdminContractPage({ params }: { params: { id: stri
               </>
             )}
           </p>
-          <div className="mt-2 flex items-center gap-3 text-sm text-neutral-600">
+          <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-neutral-600">
             <Pill value={contract.status} labels={{ sent: "Awaiting client" }} />
             {contract.sent_at && <span>Sent {formatDay(contract.sent_at)}</span>}
           </div>
@@ -101,7 +101,7 @@ export default async function AdminContractPage({ params }: { params: { id: stri
 
       <AcceptanceRecord contract={contract} />
 
-      <article className="whitespace-pre-wrap rounded-xl border border-neutral-200 bg-white p-6 text-sm leading-relaxed">
+      <article className="whitespace-pre-wrap rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6 text-sm leading-relaxed">
         {contract.body}
       </article>
     </div>

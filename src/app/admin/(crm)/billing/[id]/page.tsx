@@ -72,7 +72,7 @@ export default async function BillingDocPage({ params }: { params: { id: string 
       </Link>
 
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+        <div className="min-w-0">
           <h1 className="font-mono text-2xl font-semibold">{doc.number}</h1>
           <p className="mt-1 text-sm text-neutral-600">
             {doc.contacts && (
@@ -160,7 +160,7 @@ export default async function BillingDocPage({ params }: { params: { id: string 
       )}
 
       {!isQuote && doc.status !== "draft" && doc.status !== "void" && (
-        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+        <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h2 className="font-medium">Payments</h2>
             <p className="text-sm">
@@ -206,7 +206,7 @@ export default async function BillingDocPage({ params }: { params: { id: string 
               className="mt-4 rounded-lg bg-neutral-50 p-4"
             >
               <p className="text-sm font-medium">Record a payment</p>
-              <div className="mt-3 grid gap-3 sm:grid-cols-4">
+              <div className="mt-3 grid grid-cols-1 gap-3 tablet:grid-cols-4">
                 <Input
                   name="amount"
                   inputMode="decimal"

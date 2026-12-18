@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type MonthPoint = { label: string; values: number[] };
 
@@ -29,6 +29,12 @@ function barPath(x: number, y: number, w: number, h: number) {
 export function MoneyBarChart({ data, series }: { data: MonthPoint[]; series: string[] }) {
   const [active, setActive] = useState<number | null>(null);
   const [showTable, setShowTable] = useState(false);
+  const scroller = useRef<HTMLDivElement>(null);
+
+  // On phones the chart scrolls sideways: start at the latest months
+  useEffect(() => {
+    if (scroller.current) scroller.current.scrollLeft = scroller.current.scrollWidth;
+  }, [showTable]);
 
   const W = 720;
   const H = 260;
@@ -89,7 +95,8 @@ export function MoneyBarChart({ data, series }: { data: MonthPoint[]; series: st
           </tbody>
         </table>
       ) : (
-        <div className="relative">
+        <div ref={scroller} className="overflow-x-auto">
+        <div className="relative min-w-[640px] md:min-w-0">
           <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`${series.join(" and ")} by month`}>
             {ticks.map((t) => (
               <g key={t}>
@@ -154,6 +161,7 @@ export function MoneyBarChart({ data, series }: { data: MonthPoint[]; series: st
               ))}
             </div>
           )}
+        </div>
         </div>
       )}
     </div>

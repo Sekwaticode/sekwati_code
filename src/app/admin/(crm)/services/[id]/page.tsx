@@ -19,8 +19,8 @@ export default async function ServicePage({ params }: { params: { id: string } }
       <Link href="/admin/services" className="text-sm text-neutral-500 hover:text-neutral-900">
         ← All renewals
       </Link>
-      <div className="flex items-start justify-between gap-4">
-        <h1 className="text-2xl font-semibold">{sv.name}</h1>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <h1 className="min-w-0 text-2xl font-semibold">{sv.name}</h1>
         <DeleteButton
           action={archiveService.bind(null, sv.id)}
           name={sv.name}
@@ -28,7 +28,7 @@ export default async function ServicePage({ params }: { params: { id: string } }
           message={`Stop tracking ${sv.name}? No more renewal alerts will be sent.`}
         />
       </div>
-      <section className="rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <ServiceForm action={updateService.bind(null, sv.id)} contacts={contacts ?? []} defaults={sv} submitText="Save" />
       </section>
     </div>

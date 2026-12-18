@@ -43,7 +43,7 @@ function Section({ id, title, text, children }: { id: string; title: string; tex
 
 function DocGrid({ docs, urls }: { docs: KitDoc[]; urls: Record<string, string> }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2 lg:grid-cols-3">
       {docs.map((doc) => (
         <div key={doc.open} className="flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white">
           <a href={fileHref(doc.open)} target="_blank" rel="noopener" className="block h-64 overflow-hidden border-b border-neutral-200 bg-white">
@@ -148,7 +148,7 @@ export default async function BrandKitPage() {
       </Section>
 
       <Section id="colours" title="Colours and type" text="Click a colour to copy its hex code.">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 tablet:grid-cols-2 lg:grid-cols-4">
           {COLOURS.map(([name, hex, use]) => (
             <CopyButton key={hex} text={hex} className="overflow-hidden rounded-xl border border-neutral-200 bg-white text-left">
               <span className="block h-20 border-b border-neutral-200" style={{ background: hex }} />
@@ -159,7 +159,7 @@ export default async function BrandKitPage() {
             </CopyButton>
           ))}
         </div>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div className="mt-3 grid grid-cols-1 gap-3 tablet:grid-cols-2">
           <div className="rounded-xl border border-neutral-200 bg-white p-4 text-sm">
             <p className="text-neutral-500">Wordmark and headings</p>
             <p className="my-1 text-3xl font-black uppercase tracking-tight">
@@ -180,7 +180,7 @@ export default async function BrandKitPage() {
         title="Email signature"
         text="Copy the signature, then paste it into Gmail (Settings, See all settings, Signature) or Outlook (Settings, Mail, Compose and reply). The logo loads from sekwaticode.com/email/sekwaticode-logo.png, so it shows in every inbox."
       >
-        <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr] lg:items-start">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.3fr_1fr] lg:items-start">
           <div className="rounded-xl border border-neutral-200 bg-white p-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={urls[manifest.signature.preview]} alt="Email signature preview" className="w-full" />

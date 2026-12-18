@@ -6,7 +6,7 @@ export function AcceptanceRecord({ contract }: { contract: Contract }) {
   return (
     <section className="rounded-xl border border-emerald-200 bg-emerald-50 p-6 text-sm">
       <h2 className="font-medium text-emerald-900">Acceptance record</h2>
-      <dl className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-[max-content_1fr]">
+      <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 tablet:grid-cols-[max-content_minmax(0,1fr)]">
         <dt className="text-emerald-800">Accepted by</dt>
         <dd>{contract.signer_name}</dd>
         <dt className="text-emerald-800">Date and time</dt>

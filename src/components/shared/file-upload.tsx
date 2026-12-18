@@ -71,7 +71,7 @@ export function FileUpload({ projectId, notifyStaff = false }: { projectId: stri
   return (
     <div className="space-y-3 rounded-lg border border-dashed border-neutral-300 p-4">
       <div className="flex flex-wrap items-center gap-3">
-        <input ref={inputRef} type="file" multiple className="max-w-full text-sm" disabled={busy} />
+        <input ref={inputRef} type="file" multiple className="w-full min-w-0 text-sm tablet:w-auto" disabled={busy} />
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}

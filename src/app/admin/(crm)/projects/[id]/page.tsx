@@ -84,7 +84,7 @@ export default async function ProjectPage({ params }: { params: { id: string } }
       </Link>
 
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+        <div className="min-w-0">
           <h1 className="text-2xl font-semibold">{project.name}</h1>
           {project.contacts && (
             <Link href={`/admin/contacts/${project.contacts.id}`} className="text-neutral-500 hover:underline">
@@ -110,7 +110,7 @@ export default async function ProjectPage({ params }: { params: { id: string } }
                 return value ? (
                   <div key={f.key} className="flex gap-1">
                     <dt className="text-neutral-500">{f.label}:</dt>
-                    <dd>{value}</dd>
+                    <dd className="min-w-0">{value}</dd>
                   </div>
                 ) : null;
               })}
@@ -137,12 +137,12 @@ export default async function ProjectPage({ params }: { params: { id: string } }
       </div>
 
       {project.description && (
-        <p className="whitespace-pre-wrap rounded-xl border border-neutral-200 bg-white p-6 text-sm text-neutral-700">
+        <p className="whitespace-pre-wrap rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6 text-sm text-neutral-700">
           {project.description}
         </p>
       )}
 
-      <section className="rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="font-medium">Milestones</h2>
           <div className="w-full max-w-xs">
@@ -157,8 +157,8 @@ export default async function ProjectPage({ params }: { params: { id: string } }
 
         <ol className="mt-4 divide-y divide-neutral-100">
           {milestones.map((m, i) => (
-            <li key={m.id} className="flex flex-wrap items-start justify-between gap-3 py-3">
-              <div className="min-w-0 flex-1">
+            <li key={m.id} className="flex flex-col gap-3 py-3 tablet:flex-row tablet:items-start tablet:justify-between">
+              <div className="w-full min-w-0 tablet:w-auto tablet:flex-1">
                 <p className="font-medium">
                   <span className="text-neutral-400">{i + 1}.</span> {m.title}
                 </p>
@@ -228,8 +228,8 @@ export default async function ProjectPage({ params }: { params: { id: string } }
         </ActionForm>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
           <h2 className="font-medium">Files</h2>
           <div className="mt-4">
             <FileUpload projectId={project.id} />
@@ -240,9 +240,9 @@ export default async function ProjectPage({ params }: { params: { id: string } }
         </section>
 
         <div className="space-y-6">
-          <section className="rounded-xl border border-neutral-200 bg-white p-6">
+          <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
             <h2 className="font-medium">Money</h2>
-            <dl className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+            <dl className="mt-3 grid grid-cols-2 gap-3 text-sm tablet:grid-cols-4">
               <div>
                 <dt className="text-neutral-500">Invoiced</dt>
                 <dd className="font-medium tabular-nums">{formatMoney(invoiced)}</dd>
@@ -279,7 +279,7 @@ export default async function ProjectPage({ params }: { params: { id: string } }
             </div>
           </section>
 
-          <section className="rounded-xl border border-neutral-200 bg-white p-6">
+          <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-medium">Quotes & invoices</h2>
               <div className="flex gap-2">
@@ -307,7 +307,7 @@ export default async function ProjectPage({ params }: { params: { id: string } }
             </ul>
           </section>
 
-          <section className="rounded-xl border border-neutral-200 bg-white p-6">
+          <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
             <h2 className="font-medium">Requests</h2>
             <ul className="mt-3 divide-y divide-neutral-100">
               {requests.map((r) => (
@@ -322,7 +322,7 @@ export default async function ProjectPage({ params }: { params: { id: string } }
             </ul>
           </section>
 
-          <section className="rounded-xl border border-neutral-200 bg-white p-6">
+          <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
             <div className="flex items-center justify-between">
               <h2 className="font-medium">Contracts</h2>
               <Button variant="outline" size="sm" asChild>

@@ -57,11 +57,11 @@ export function LineItemsEditor({
   );
 
   return (
-    <section className="rounded-xl border border-neutral-200 bg-white p-6">
+    <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
       <input type="hidden" name="items" value={itemsJson} />
       <h2 className="font-medium">Line items</h2>
       <div className="mt-4 space-y-3">
-        <div className="hidden grid-cols-[1fr_90px_130px_110px_36px] gap-2 text-xs font-medium text-neutral-500 sm:grid">
+        <div className="hidden grid-cols-[1fr_90px_130px_110px_36px] gap-2 text-xs font-medium text-neutral-500 tablet:grid">
           <span>Description</span>
           <span>Qty</span>
           <span>Unit price (R)</span>
@@ -73,7 +73,7 @@ export function LineItemsEditor({
           return (
             <div
               key={r.key}
-              className="grid grid-cols-[1fr_36px] gap-2 rounded-lg border border-neutral-100 p-2 sm:grid-cols-[1fr_90px_130px_110px_36px] sm:border-0 sm:p-0"
+              className="grid grid-cols-[1fr_36px] gap-2 rounded-lg border border-neutral-100 p-2 tablet:grid-cols-[1fr_90px_130px_110px_36px] tablet:border-0 tablet:p-0"
             >
               <Textarea
                 rows={1}
@@ -86,18 +86,18 @@ export function LineItemsEditor({
               <button
                 type="button"
                 onClick={() => setRows((rs) => (rs.length > 1 ? rs.filter((x) => x.key !== r.key) : [blankRow()]))}
-                className="row-start-1 flex h-10 items-center justify-center rounded text-neutral-400 hover:bg-red-50 hover:text-red-600 sm:col-start-5"
+                className="row-start-1 flex h-10 items-center justify-center rounded text-neutral-400 hover:bg-red-50 hover:text-red-600 tablet:col-start-5"
                 aria-label="Remove line"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
-              <div className="col-span-2 grid grid-cols-3 gap-2 sm:contents">
+              <div className="col-span-2 grid grid-cols-3 gap-2 tablet:contents">
                 <Input
                   aria-label="Quantity"
                   inputMode="decimal"
                   value={r.quantity}
                   onChange={(e) => update(r.key, { quantity: e.target.value })}
-                  className="sm:col-start-2 sm:row-start-1"
+                  className="tablet:col-start-2 tablet:row-start-1"
                 />
                 <Input
                   aria-label="Unit price"
@@ -105,9 +105,9 @@ export function LineItemsEditor({
                   placeholder="0.00"
                   value={r.unit_price}
                   onChange={(e) => update(r.key, { unit_price: e.target.value })}
-                  className="sm:col-start-3 sm:row-start-1"
+                  className="tablet:col-start-3 tablet:row-start-1"
                 />
-                <span className="flex h-10 items-center justify-end text-sm tabular-nums sm:col-start-4 sm:row-start-1">
+                <span className="flex h-10 items-center justify-end text-sm tabular-nums tablet:col-start-4 tablet:row-start-1">
                   {formatMoney(amount)}
                 </span>
               </div>

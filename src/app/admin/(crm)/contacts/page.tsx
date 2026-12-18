@@ -73,7 +73,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
           name="q"
           defaultValue={q}
           placeholder="Search name, company, email or phone"
-          className="max-w-xs"
+          className="tablet:max-w-xs"
         />
         <select name="status" defaultValue={status ?? ""} className={`${selectClass} max-w-[180px]`}>
           <option value="">Any status</option>
@@ -95,7 +95,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
           <thead className="border-b border-neutral-200 bg-neutral-50 text-neutral-500">
             <tr>
               <th className="px-4 py-3 font-medium">Name</th>
-              <th className="px-4 py-3 font-medium">Type</th>
+              <th className="px-4 py-3 font-medium hidden tablet:table-cell">Type</th>
               <th className="px-4 py-3 font-medium">Status</th>
               <th className="px-4 py-3 font-medium hidden md:table-cell">Contact</th>
               <th className="px-4 py-3 font-medium hidden md:table-cell">Source</th>
@@ -111,7 +111,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
                   </Link>
                   {c.company && <div className="text-neutral-500">{c.company}</div>}
                 </td>
-                <td className="px-4 py-3">
+                <td className="px-4 py-3 hidden tablet:table-cell">
                   <KindBadge kind={c.kind} />
                 </td>
                 <td className="px-4 py-3">

@@ -72,7 +72,7 @@ export function TemplateMilestoneForm({
       }}
       className="space-y-3"
     >
-      <div className="grid gap-3 sm:grid-cols-[1fr_140px]">
+      <div className="grid grid-cols-1 gap-3 tablet:grid-cols-[1fr_140px]">
         <div className="space-y-1.5">
           <Label>Milestone title *</Label>
           <Input name="title" required maxLength={200} defaultValue={defaults?.title} className="bg-white" />

@@ -163,7 +163,7 @@ export default function GlassyDashboard({
 
   return (
     <div
-      className="gd-app rounded-3xl p-4 sm:p-6"
+      className="gd-app rounded-3xl p-4 tablet:p-6"
       data-theme={theme}
       style={{ "--gd-frost": `${Math.max(0, panelFrost)}px` } as CSSProperties}
     >
@@ -198,9 +198,9 @@ export default function GlassyDashboard({
       <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         {stats.map((s) => {
           const body = (
-            <div className="gd-panel h-full rounded-2xl p-4">
+            <div className="gd-panel h-full rounded-2xl p-3 tablet:p-4">
               <p className="text-xs gd-muted">{s.label}</p>
-              <p className="mt-1 text-xl font-semibold tabular-nums sm:text-2xl">{s.value}</p>
+              <p className="mt-1 text-[clamp(0.95rem,4.6vw,1.25rem)] font-semibold tabular-nums tablet:text-2xl">{s.value}</p>
               {s.hint && <p className={`mt-0.5 text-xs ${s.alert ? "font-medium gd-danger" : "gd-muted"}`}>{s.hint}</p>}
             </div>
           );
@@ -216,7 +216,7 @@ export default function GlassyDashboard({
 
       {/* Service filter, applies to the board and the calendar */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="gd-seg gd-panel" role="group" aria-label="Filter by service">
+        <div className="gd-seg gd-panel max-md:!rounded-3xl" role="group" aria-label="Filter by service">
           {(["all", ...SERVICE_TYPES] as const).map((s) => (
             <button key={s} type="button" aria-pressed={service === s} onClick={() => setService(s)} className="gd-focus">
               {s === "all" ? "All services" : SERVICES[s].label}
@@ -238,7 +238,7 @@ function NewProjectMenu() {
       <summary className="gd-btn gd-btn-primary cursor-pointer list-none [&::-webkit-details-marker]:hidden">
         <Plus className="h-4 w-4" /> New project
       </summary>
-      <div className="gd-panel-strong absolute right-0 z-20 mt-2 w-60 rounded-xl p-1 shadow-xl">
+      <div className="gd-panel-strong absolute left-0 z-20 mt-2 w-52 tablet:w-60 tablet:left-auto tablet:right-0 rounded-xl p-1 shadow-xl">
         {SERVICE_TYPES.map((s) => {
           const Icon = SERVICE_ICONS[s];
           return (
@@ -600,11 +600,11 @@ function Calendar({ events, service, today }: { events: CalendarEvent[]; service
         <h2 id="gd-cal-title" className="flex items-center gap-2 font-semibold">
           <CalendarDays className="h-4 w-4 gd-brand" /> Calendar
         </h2>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1">
           <button type="button" onClick={() => shift(-1)} className="gd-btn !px-2" aria-label="Previous month">
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <span className="min-w-[9rem] text-center text-sm font-medium" aria-live="polite">
+          <span className="min-w-[7rem] tablet:min-w-[9rem] text-center text-sm font-medium" aria-live="polite">
             {formatISO(`${monthPrefix}-01`, { month: "long", year: "numeric" })}
           </span>
           <button type="button" onClick={() => shift(1)} className="gd-btn !px-2" aria-label="Next month">
@@ -616,7 +616,7 @@ function Calendar({ events, service, today }: { events: CalendarEvent[]; service
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div>
           <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-medium gd-muted">
             {WEEKDAYS.map((d) => (

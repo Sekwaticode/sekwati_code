@@ -70,7 +70,7 @@ export default async function ContactPage({ params }: { params: { id: string } }
       </Link>
 
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+        <div className="min-w-0">
           <h1 className="text-2xl font-semibold">{contact.name}</h1>
           {contact.company && <p className="text-neutral-500">{contact.company}</p>}
           <div className="mt-2 flex gap-2">
@@ -102,8 +102,8 @@ export default async function ContactPage({ params }: { params: { id: string } }
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <section className="rounded-xl border border-neutral-200 bg-white p-6 lg:col-span-1">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6 lg:col-span-1">
           <h2 className="font-medium">Details</h2>
           <dl className="mt-4 space-y-3 text-sm">
             <Detail term="Email">
@@ -151,7 +151,7 @@ export default async function ContactPage({ params }: { params: { id: string } }
         </section>
 
         <div className="space-y-6 lg:col-span-2">
-        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+        <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
           <div className="flex items-center justify-between gap-4">
             <h2 className="font-medium">Projects</h2>
             <Button variant="outline" size="sm" asChild>
@@ -165,7 +165,7 @@ export default async function ContactPage({ params }: { params: { id: string } }
                   {p.name}
                 </Link>
                 <span className="flex items-center gap-3 text-neutral-500">
-                  <span className="hidden sm:inline">Due {formatDay(p.due_date)}</span>
+                  <span className="hidden tablet:inline">Due {formatDay(p.due_date)}</span>
                   <Pill value={p.status} />
                 </span>
               </li>
@@ -174,7 +174,7 @@ export default async function ContactPage({ params }: { params: { id: string } }
           </ul>
         </section>
 
-        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+        <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
           <h2 className="font-medium">Follow-ups</h2>
           <div className="mt-3">
             <FollowUpList items={followUps} />
@@ -190,7 +190,7 @@ export default async function ContactPage({ params }: { params: { id: string } }
             </label>
             <label className="space-y-1 text-xs text-neutral-600">
               <span className="block">Time</span>
-              <Input name="time" type="time" defaultValue="09:00" className="h-9 w-28 bg-white" />
+              <Input name="time" type="time" defaultValue="09:00" className="h-9 w-32 bg-white" />
             </label>
             <label className="min-w-[180px] flex-1 space-y-1 text-xs text-neutral-600">
               <span className="block">What to do</span>
@@ -202,7 +202,7 @@ export default async function ContactPage({ params }: { params: { id: string } }
           </ActionForm>
         </section>
 
-        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+        <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-medium">Quotes & invoices</h2>
@@ -238,7 +238,7 @@ export default async function ContactPage({ params }: { params: { id: string } }
           </ul>
         </section>
 
-        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+        <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
           <h2 className="font-medium">Client portal access</h2>
           <p className="mt-1 text-sm text-neutral-500">
             A portal login lets this client follow their projects, approve milestones, upload files, raise requests
@@ -249,7 +249,7 @@ export default async function ContactPage({ params }: { params: { id: string } }
               {logins.map((l) => (
                 <li key={l.user_id} className="rounded-lg border border-neutral-200 p-3 text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-medium">{l.email ?? "Login"}</p>
                       <p className="text-xs text-neutral-500">Created {formatDay(l.created_at)}</p>
                     </div>
@@ -275,7 +275,7 @@ export default async function ContactPage({ params }: { params: { id: string } }
           </div>
         </section>
 
-        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+        <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
           <h2 className="font-medium">Activity log</h2>
           <div className="mt-4">
             <ActivityForm action={addActivity.bind(null, contact.id)} />

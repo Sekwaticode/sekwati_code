@@ -52,8 +52,8 @@ export default async function RecurringPage() {
           <thead className="border-b border-neutral-200 bg-neutral-50 text-neutral-500">
             <tr>
               <th className="px-4 py-3 font-medium">Name</th>
-              <th className="px-4 py-3 font-medium">Client</th>
-              <th className="px-4 py-3 font-medium">Every</th>
+              <th className="px-4 py-3 font-medium hidden tablet:table-cell">Client</th>
+              <th className="px-4 py-3 font-medium hidden tablet:table-cell">Every</th>
               <th className="px-4 py-3 font-medium">Next</th>
               <th className="px-4 py-3 font-medium text-right">Amount</th>
             </tr>
@@ -65,13 +65,16 @@ export default async function RecurringPage() {
                   <Link href={`/admin/recurring/${r.id}`} className="font-medium hover:underline">
                     {r.title}
                   </Link>
+                  <div className="text-xs text-neutral-500 tablet:hidden">
+                    {r.contacts?.name ?? "—"} · {FREQ[r.frequency]}
+                  </div>
                   <div className="mt-1 flex gap-1">
                     {!r.active && <Pill value="closed" labels={{ closed: "Paused" }} />}
                     {r.active && !r.auto_send && <Pill value="draft" labels={{ draft: "Creates drafts" }} />}
                   </div>
                 </td>
-                <td className="px-4 py-3">{r.contacts?.name ?? "—"}</td>
-                <td className="px-4 py-3">{FREQ[r.frequency]}</td>
+                <td className="px-4 py-3 hidden tablet:table-cell">{r.contacts?.name ?? "—"}</td>
+                <td className="px-4 py-3 hidden tablet:table-cell">{FREQ[r.frequency]}</td>
                 <td className="px-4 py-3">{r.active ? formatDay(r.next_run_date) : "—"}</td>
                 <td className="px-4 py-3 text-right tabular-nums">{formatMoney(recurringTotal(r))}</td>
               </tr>

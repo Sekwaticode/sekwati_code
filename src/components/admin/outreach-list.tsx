@@ -20,7 +20,7 @@ export type OutreachLead = {
 };
 
 const PAGE = 60;
-const fmtNum = (m: string) => m.replace(/^(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3");
+const fmtNum = (m: string) => m.replace(/^(\d{3})(\d{3})(\d{4})$/, "$1\u00a0$2\u00a0$3");
 const waLink = (l: OutreachLead) =>
   `https://wa.me/27${l.mobile.replace(/\D/g, "").replace(/^0/, "")}?text=${encodeURIComponent(l.message)}`;
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-ZA", { day: "numeric", month: "short" });
@@ -102,20 +102,20 @@ export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-3 gap-2 sm:max-w-md sm:gap-3">
+      <div className="grid grid-cols-3 gap-2 tablet:max-w-md tablet:gap-3">
         {[
           [leads.length, "leads"],
           [contacted, "contacted"],
           [leads.length - contacted, "still to go"],
         ].map(([n, text]) => (
-          <div key={text} className="rounded-xl border border-neutral-200 bg-white px-3 py-2 sm:px-4 sm:py-3">
-            <p className="text-xl font-semibold tabular-nums sm:text-2xl">{n}</p>
+          <div key={text} className="rounded-xl border border-neutral-200 bg-white px-3 py-2 tablet:px-4 tablet:py-3">
+            <p className="text-xl font-semibold tabular-nums tablet:text-2xl">{n}</p>
             <p className="text-xs text-neutral-500">{text}</p>
           </div>
         ))}
       </div>
 
-      <div className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center gap-2 border-b border-neutral-200 bg-neutral-50 px-4 py-3 sm:mx-0 sm:gap-3 sm:px-0">
+      <div className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center gap-2 border-b border-neutral-200 bg-neutral-50 px-4 py-3 tablet:mx-0 tablet:gap-3 tablet:px-0">
         <Input
           type="search"
           value={q}
@@ -125,7 +125,7 @@ export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
           }}
           placeholder="Search name, practice, town or number"
           aria-label="Search leads"
-          className="w-full bg-white sm:w-auto sm:min-w-[220px] sm:flex-1"
+          className="w-full bg-white tablet:w-auto tablet:min-w-[220px] tablet:flex-1"
         />
         <select
           value={mode}
@@ -134,7 +134,7 @@ export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
             setShown(PAGE);
           }}
           aria-label="Show"
-          className={`${selectClass} min-w-0 flex-1 bg-white sm:w-auto sm:flex-none`}
+          className={`${selectClass} min-w-0 flex-1 bg-white tablet:w-auto tablet:flex-none`}
         >
           <option value="todo">Not contacted yet</option>
           <option value="opened">Contacted</option>
@@ -145,10 +145,10 @@ export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
           onClick={copyContacted}
           className="h-10 shrink-0 rounded-md border border-neutral-200 bg-white px-3 text-sm font-medium hover:bg-neutral-100"
         >
-          <span className="sm:hidden">Copy contacted</span>
-          <span className="hidden sm:inline">Copy contacted list</span>
+          <span className="tablet:hidden">Copy contacted</span>
+          <span className="hidden tablet:inline">Copy contacted list</span>
         </button>
-        <span className="w-full text-xs text-neutral-500 sm:w-auto">{rows.length} shown</span>
+        <span className="w-full text-xs text-neutral-500 tablet:w-auto">{rows.length} shown</span>
       </div>
 
       {!rows.length ? (
@@ -158,7 +158,7 @@ export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
           {rows.slice(0, shown).map((l) => (
             <li
               key={l.id}
-              className={`grid gap-x-4 gap-y-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center ${
+              className={`grid gap-x-4 gap-y-2 px-4 py-3 tablet:grid-cols-[minmax(0,1fr)_auto] tablet:items-center ${
                 l.contacted_at ? "bg-emerald-50/60" : ""
               }`}
             >
@@ -177,27 +177,27 @@ export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
                     .join(" · ")}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2 sm:justify-end">
+              <div className="flex flex-wrap gap-2 tablet:justify-end">
                 <a
                   href={waLink(l)}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => open(l)}
-                  className="inline-flex h-11 w-full items-center justify-center rounded-md bg-emerald-600 px-4 text-sm font-semibold text-white hover:bg-emerald-700 sm:h-10 sm:w-auto"
+                  className="inline-flex h-11 min-w-[10rem] flex-1 items-center justify-center rounded-md bg-emerald-600 px-4 text-sm font-semibold text-white hover:bg-emerald-700 tablet:h-10 tablet:flex-none"
                 >
                   Open in WhatsApp
                 </a>
                 <button
                   type="button"
                   onClick={() => copy(l.message, "Message copied")}
-                  className="h-10 rounded-md border border-neutral-200 bg-white px-3 text-sm font-medium hover:bg-neutral-100"
+                  className="h-11 rounded-md border border-neutral-200 bg-white px-3 tablet:h-10 text-sm font-medium hover:bg-neutral-100"
                 >
                   Copy message
                 </button>
                 {l.contact_id && (
                   <Link
                     href={`/admin/contacts/${l.contact_id}`}
-                    className="inline-flex h-10 items-center rounded-md border border-neutral-200 bg-white px-3 text-sm font-medium hover:bg-neutral-100"
+                    className="inline-flex h-11 items-center rounded-md border tablet:h-10 border-neutral-200 bg-white px-3 text-sm font-medium hover:bg-neutral-100"
                   >
                     Contact
                   </Link>
@@ -212,7 +212,7 @@ export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
                   </button>
                 )}
               </div>
-              <details className="sm:col-span-2">
+              <details className="tablet:col-span-2">
                 <summary className="cursor-pointer text-sm text-neutral-500">Preview message</summary>
                 <pre className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap rounded-lg border border-neutral-200 bg-neutral-50 p-3 font-sans text-sm">
                   {l.message}
@@ -235,7 +235,7 @@ export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
       {toast && (
         <div
           role="status"
-          className={`fixed inset-x-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 mx-auto w-fit max-w-[calc(100%-2rem)] rounded-lg px-4 py-2 text-center text-sm text-white shadow-lg sm:max-w-md ${
+          className={`fixed inset-x-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 mx-auto w-fit max-w-[calc(100%-2rem)] rounded-lg px-4 py-2 text-center text-sm text-white shadow-lg tablet:max-w-md ${
             toast.error ? "bg-red-600" : "bg-neutral-900"
           }`}
         >

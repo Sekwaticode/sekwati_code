@@ -26,7 +26,7 @@ export default async function TemplatesPage() {
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
         {templates.map((t) => {
           const tasks = t.template_milestones.reduce((s, m) => s + m.tasks.length, 0);
           return (
@@ -45,7 +45,7 @@ export default async function TemplatesPage() {
         })}
       </div>
 
-      <section className="max-w-xl rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="max-w-xl rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <h2 className="mb-4 font-medium">New template</h2>
         <TemplateDetailsForm action={createTemplate} submitText="Create template" />
       </section>

@@ -143,14 +143,14 @@ export default async function ReportsPage() {
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2 lg:grid-cols-4">
         <Stat label="Received (last 12 months)" value={formatMoney(in12)} />
         <Stat label="Expenses (last 12 months)" value={formatMoney(out12)} />
         <Stat label="Profit (last 12 months)" value={formatMoney(in12 - out12)} tone={in12 - out12 < 0 ? "bad" : "good"} />
         <Stat label="Recurring revenue" value={`${formatMoney(mrr)}/mo`} sub={`${formatMoney(mrr * 12)} a year`} />
       </div>
 
-      <section className="rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-medium">Money in vs out, by month</h2>
           <p className="text-sm text-neutral-500">
@@ -160,8 +160,8 @@ export default async function ReportsPage() {
         <MoneyBarChart data={chartData} series={["Received", "Expenses"]} />
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
           <h2 className="font-medium">Money owed to you</h2>
           <p className="text-sm text-neutral-500">{formatMoney(owedTotal)} across unpaid invoices</p>
           <ul className="mt-4 space-y-3 text-sm">
@@ -185,7 +185,7 @@ export default async function ReportsPage() {
           </Link>
         </section>
 
-        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+        <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
           <h2 className="font-medium">Sales & renewals</h2>
           <dl className="mt-4 grid grid-cols-2 gap-4 text-sm">
             <div>
@@ -208,7 +208,7 @@ export default async function ReportsPage() {
         </section>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <ProfitTable title="Most profitable clients" rows={topClients} hrefBase="/admin/contacts" />
         <ProfitTable title="Most profitable projects" rows={topProjects} hrefBase="/admin/projects" />
       </div>
@@ -238,15 +238,16 @@ function ProfitTable({
   hrefBase: string;
 }) {
   return (
-    <section className="rounded-xl border border-neutral-200 bg-white p-6">
+    <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
       <h2 className="font-medium">{title}</h2>
-      <table className="mt-3 w-full text-left text-sm">
+      <div className="mt-3 overflow-x-auto">
+      <table className="w-full text-left text-sm">
         <thead className="text-xs text-neutral-500">
           <tr>
             <th className="py-1 font-medium">Name</th>
-            <th className="py-1 text-right font-medium">Received</th>
-            <th className="py-1 text-right font-medium">Costs</th>
-            <th className="py-1 text-right font-medium">Profit</th>
+            <th className="hidden py-1 pl-3 text-right font-medium tablet:table-cell">Received</th>
+            <th className="hidden py-1 pl-3 text-right font-medium tablet:table-cell">Costs</th>
+            <th className="py-1 pl-3 text-right font-medium">Profit</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-neutral-100">
@@ -256,10 +257,13 @@ function ProfitTable({
                 <Link href={`${hrefBase}/${id}`} className="hover:underline">
                   {t.name}
                 </Link>
+                <span className="block text-xs text-neutral-500 tablet:hidden">
+                  {formatMoney(t.revenue)} received · {formatMoney(t.cost)} costs
+                </span>
               </td>
-              <td className="py-1.5 text-right tabular-nums">{formatMoney(t.revenue)}</td>
-              <td className="py-1.5 text-right tabular-nums">{formatMoney(t.cost)}</td>
-              <td className={`py-1.5 text-right font-medium tabular-nums ${t.revenue - t.cost < 0 ? "text-red-600" : ""}`}>
+              <td className="hidden py-1.5 pl-3 text-right tabular-nums tablet:table-cell">{formatMoney(t.revenue)}</td>
+              <td className="hidden py-1.5 pl-3 text-right tabular-nums tablet:table-cell">{formatMoney(t.cost)}</td>
+              <td className={`py-1.5 pl-3 text-right font-medium tabular-nums ${t.revenue - t.cost < 0 ? "text-red-600" : ""}`}>
                 {formatMoney(t.revenue - t.cost)}
               </td>
             </tr>
@@ -273,6 +277,7 @@ function ProfitTable({
           )}
         </tbody>
       </table>
+      </div>
     </section>
   );
 }

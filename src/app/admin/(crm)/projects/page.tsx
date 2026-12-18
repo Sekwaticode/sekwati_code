@@ -38,7 +38,7 @@ export default async function ProjectsPage() {
             <tr>
               <th className="px-4 py-3 font-medium">Project</th>
               <th className="px-4 py-3 font-medium">Status</th>
-              <th className="px-4 py-3 font-medium min-w-[160px]">Progress</th>
+              <th className="px-4 py-3 font-medium min-w-[110px] tablet:min-w-[160px]">Progress</th>
               <th className="px-4 py-3 font-medium hidden md:table-cell">Due</th>
             </tr>
           </thead>

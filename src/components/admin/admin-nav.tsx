@@ -63,8 +63,8 @@ export function AdminNav({ account }: { account: React.ReactNode }) {
   return (
     <div className="mx-auto max-w-6xl px-4">
       <div className="flex items-center justify-between gap-4 py-3">
-        <nav className="flex items-center gap-x-6 text-sm">
-          <Link href="/admin" className="font-semibold">
+        <nav className="flex shrink-0 items-center gap-x-6 text-sm">
+          <Link href="/admin" className="whitespace-nowrap font-semibold">
             Sekwaticode admin
           </Link>
           <div className="hidden items-center gap-x-5 lg:flex">
@@ -107,8 +107,8 @@ export function AdminNav({ account }: { account: React.ReactNode }) {
           </div>
         </nav>
 
-        <div className="flex items-center gap-3">
-          <div className="hidden lg:block">{account}</div>
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="hidden min-w-0 lg:block">{account}</div>
           <button
             type="button"
             aria-expanded={menuOpen}

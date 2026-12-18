@@ -25,8 +25,8 @@ export function ContactForm({ action, contact, defaultKind = "lead", cancelHref 
   const statuses = statusesFor(kind);
 
   return (
-    <form action={formAction} className="space-y-6 rounded-xl border border-neutral-200 bg-white p-6">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form action={formAction} className="space-y-6 rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
+      <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
         <Field label="Type" htmlFor="kind">
           <select
             id="kind"

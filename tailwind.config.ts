@@ -11,6 +11,8 @@ const config: Config = {
   theme: {
     screens: {
       sm: "375px",
+      // `sm` already matches most phones, so admin layouts switch to columns here instead
+      tablet: "640px",
       md: "768px",
       lg: "1200px",
     },

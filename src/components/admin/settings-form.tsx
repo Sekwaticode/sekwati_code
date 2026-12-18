@@ -21,10 +21,10 @@ export function SettingsForm({ settings }: { settings: BusinessSettings }) {
 
   return (
     <form action={action} className="space-y-6">
-      <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <h2 className="font-medium">Business details</h2>
         <p className="text-sm text-neutral-500">Printed at the top of every quote and invoice.</p>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
           {field("business_name", "Business name *", { required: true })}
           {field("website", "Website")}
           {field("email", "Email", { type: "email" })}
@@ -37,22 +37,22 @@ export function SettingsForm({ settings }: { settings: BusinessSettings }) {
         </div>
       </section>
 
-      <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <h2 className="font-medium">VAT</h2>
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" name="vat_registered" defaultChecked={settings.vat_registered} className="h-4 w-4" />
           I&apos;m VAT registered (adds VAT to new quotes and invoices and shows &quot;Tax invoice&quot;)
         </label>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
           {field("vat_number", "VAT number")}
           {field("vat_rate", "VAT rate (%)", { type: "number", step: "0.01", min: 0, max: 100 })}
         </div>
       </section>
 
-      <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <h2 className="font-medium">Banking details</h2>
         <p className="text-sm text-neutral-500">Shown on invoices so clients know where to pay.</p>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
           {field("bank_name", "Bank")}
           {field("bank_account_name", "Account holder")}
           <div className="space-y-1.5">
@@ -79,9 +79,9 @@ export function SettingsForm({ settings }: { settings: BusinessSettings }) {
         </div>
       </section>
 
-      <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <h2 className="font-medium">Defaults</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
           {field("payment_terms_days", "Invoice due after (days)", { type: "number", min: 0, max: 365 })}
           {field("quote_valid_days", "Quotes valid for (days)", { type: "number", min: 1, max: 365 })}
         </div>

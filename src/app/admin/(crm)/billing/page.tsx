@@ -77,7 +77,7 @@ export default async function BillingPage({ searchParams }: { searchParams: { ki
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 tablet:grid-cols-3">
         <Stat label="Outstanding" value={formatMoney(outstanding)} href="/admin/billing?kind=invoice&filter=outstanding" />
         <Stat
           label="Overdue"
@@ -89,7 +89,7 @@ export default async function BillingPage({ searchParams }: { searchParams: { ki
       </div>
 
       {balances.length > 0 && (
-        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+        <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
           <h2 className="font-medium">Balances by client</h2>
           <ul className="mt-3 divide-y divide-neutral-100">
             {balances.map(([id, b]) => (
@@ -98,7 +98,7 @@ export default async function BillingPage({ searchParams }: { searchParams: { ki
                   {b.name}
                   {b.company && <span className="text-neutral-500"> · {b.company}</span>}
                 </Link>
-                <span className="flex items-center gap-3 tabular-nums">
+                <span className="flex shrink-0 flex-col items-end gap-x-3 tabular-nums tablet:flex-row tablet:items-center">
                   {b.overdue > 0 && <span className="text-xs font-medium text-red-600">{formatMoney(b.overdue)} overdue</span>}
                   <span className="font-medium">{formatMoney(b.balance)}</span>
                 </span>
@@ -134,7 +134,7 @@ export default async function BillingPage({ searchParams }: { searchParams: { ki
           <thead className="border-b border-neutral-200 bg-neutral-50 text-neutral-500">
             <tr>
               <th className="px-4 py-3 font-medium">Number</th>
-              <th className="px-4 py-3 font-medium">Client</th>
+              <th className="px-4 py-3 font-medium hidden tablet:table-cell">Client</th>
               <th className="px-4 py-3 font-medium">Status</th>
               <th className="px-4 py-3 font-medium hidden md:table-cell">{kind === "quote" ? "Valid until" : "Due"}</th>
               <th className="px-4 py-3 font-medium text-right">Total</th>
@@ -151,8 +151,9 @@ export default async function BillingPage({ searchParams }: { searchParams: { ki
                     <Link href={`/admin/billing/${d.id}`} className="font-mono font-medium hover:underline">
                       {d.number}
                     </Link>
+                    <div className="text-xs text-neutral-500 tablet:hidden">{d.contacts?.name}</div>
                   </td>
-                  <td className="px-4 py-3">{d.contacts?.name ?? "—"}</td>
+                  <td className="px-4 py-3 hidden tablet:table-cell">{d.contacts?.name ?? "—"}</td>
                   <td className="px-4 py-3">
                     <span className="flex flex-wrap gap-1">
                       <Pill value={d.status} labels={STATUS_LABELS} />

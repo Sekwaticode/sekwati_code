@@ -26,7 +26,7 @@ export default async function CrmLayout({ children }: { children: React.ReactNod
   }
 
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-900">
+    <div className="admin-shell min-h-screen bg-neutral-50 text-neutral-900">
       <header className="border-b border-neutral-200 bg-white">
         <AdminNav
           account={
@@ -41,7 +41,7 @@ export default async function CrmLayout({ children }: { children: React.ReactNod
           }
         />
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+      <main className="mx-auto max-w-6xl break-words px-4 py-6 tablet:py-8">
         {isStaff ? (
           children
         ) : (

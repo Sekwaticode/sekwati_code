@@ -41,7 +41,7 @@ export function AutomationSettingsForm({
 
   return (
     <form action={action} className="space-y-6">
-      <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <h2 className="font-medium">Emails</h2>
         <div className="max-w-sm space-y-1.5">
           <Label htmlFor="notify_email">Send my notifications to</Label>
@@ -58,10 +58,10 @@ export function AutomationSettingsForm({
         {check("daily_digest", "Send me a morning summary", "Follow-ups, tasks, overdue invoices, renewals and new requests (07:00).")}
       </section>
 
-      <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <h2 className="font-medium">Invoice reminders</h2>
         {check("invoice_reminders", "Remind clients about unpaid invoices")}
-        <div className="grid max-w-lg gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 max-w-lg gap-4 tablet:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="reminder_days_before">Reminder before due date (days)</Label>
             <Input id="reminder_days_before" name="reminder_days_before" type="number" min={0} max={60} defaultValue={settings.reminder_days_before} />
@@ -80,14 +80,14 @@ export function AutomationSettingsForm({
         </div>
       </section>
 
-      <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <h2 className="font-medium">Projects after payment</h2>
         {check(
           "auto_project_on_payment",
           "Create projects automatically when an invoice marked \"create project when paid\" is paid",
           "Invoices made from a quote with no project get this ticked automatically."
         )}
-        <div className="grid max-w-lg gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 max-w-lg gap-4 tablet:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="auto_project_trigger">Create the project after</Label>
             <select id="auto_project_trigger" name="auto_project_trigger" className={selectClass} defaultValue={settings.auto_project_trigger}>
@@ -114,7 +114,7 @@ export function AutomationSettingsForm({
         </div>
       </section>
 
-      <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <h2 className="font-medium">Renewal alerts</h2>
         <div className="max-w-sm space-y-1.5">
           <Label htmlFor="expiry_alert_days">Alert me this many days before</Label>

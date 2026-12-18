@@ -63,8 +63,8 @@ export function ServiceForm({
       }}
       className="space-y-4"
     >
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="space-y-1.5 sm:col-span-2">
+      <div className="grid grid-cols-1 gap-4 tablet:grid-cols-3">
+        <div className="space-y-1.5 tablet:col-span-2">
           <Label htmlFor="name">Domain / service *</Label>
           <Input id="name" name="name" required defaultValue={defaults?.name} placeholder="e.g. clientname.co.za" />
         </div>

@@ -19,7 +19,7 @@ export function ExpenseForm({
   return (
     <ActionForm action={addExpense} resetOnSuccess className="rounded-lg bg-neutral-50 p-4">
       {projectId && <input type="hidden" name="project_id" value={projectId} />}
-      <div className="grid gap-2 sm:grid-cols-[1fr_120px_140px_150px]">
+      <div className="grid grid-cols-1 gap-2 tablet:grid-cols-[1fr_120px_140px_150px]">
         <Input name="description" required placeholder="e.g. Theme licence, freelancer" className="bg-white" aria-label="Description" />
         <Input name="amount" inputMode="decimal" required placeholder="Amount (R)" className="bg-white" aria-label="Amount" />
         <select name="category" defaultValue="other" className={`${selectClass} bg-white`} aria-label="Category">

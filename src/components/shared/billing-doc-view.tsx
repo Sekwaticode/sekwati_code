@@ -18,7 +18,7 @@ export function BillingDocView({
   const hasBank = settings?.bank_account_number;
 
   return (
-    <article className="billing-doc mx-auto max-w-[800px] bg-white p-8 text-sm text-neutral-900 sm:p-12">
+    <article className="billing-doc mx-auto max-w-[800px] break-words bg-white p-5 text-sm text-neutral-900 tablet:p-12">
       <header className="flex flex-wrap items-start justify-between gap-6">
         <div>
           <p className="text-xl font-bold">{settings?.business_name ?? "Sekwaticode"}</p>
@@ -36,12 +36,12 @@ export function BillingDocView({
         </div>
       </header>
 
-      <section className="mt-8 grid gap-6 sm:grid-cols-2">
+      <section className="mt-8 grid grid-cols-1 gap-6 tablet:grid-cols-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">{isInvoice ? "Bill to" : "Prepared for"}</p>
           <p className="mt-1 whitespace-pre-line leading-relaxed">{doc.bill_to || "—"}</p>
         </div>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 self-start sm:justify-self-end">
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 self-start tablet:justify-self-end">
           <dt className="text-neutral-500">Date</dt>
           <dd className="text-right">{formatDay(doc.issue_date)}</dd>
           {doc.due_date && (
@@ -63,17 +63,22 @@ export function BillingDocView({
         <thead>
           <tr className="border-b-2 border-neutral-800 text-xs uppercase tracking-wide text-neutral-600">
             <th className="py-2 pr-2 font-semibold">Description</th>
-            <th className="w-16 py-2 px-2 text-right font-semibold">Qty</th>
-            <th className="w-28 py-2 px-2 text-right font-semibold">Price</th>
+            <th className="hidden w-16 px-2 py-2 tablet:table-cell text-right font-semibold">Qty</th>
+            <th className="hidden w-28 px-2 py-2 tablet:table-cell text-right font-semibold">Price</th>
             <th className="w-28 py-2 pl-2 text-right font-semibold">Amount</th>
           </tr>
         </thead>
         <tbody>
           {sorted.map((it) => (
             <tr key={it.id} className="border-b border-neutral-200 align-top">
-              <td className="whitespace-pre-line py-2 pr-2">{it.description}</td>
-              <td className="py-2 px-2 text-right tabular-nums">{Number(it.quantity)}</td>
-              <td className="py-2 px-2 text-right tabular-nums">{formatMoney(Number(it.unit_price))}</td>
+              <td className="whitespace-pre-line py-2 pr-2">
+                {it.description}
+                <span className="block text-xs text-neutral-500 tablet:hidden">
+                  {Number(it.quantity)} × {formatMoney(Number(it.unit_price))}
+                </span>
+              </td>
+              <td className="hidden px-2 py-2 text-right tabular-nums tablet:table-cell">{Number(it.quantity)}</td>
+              <td className="hidden px-2 py-2 text-right tabular-nums tablet:table-cell">{formatMoney(Number(it.unit_price))}</td>
               <td className="py-2 pl-2 text-right tabular-nums">{formatMoney(Number(it.amount))}</td>
             </tr>
           ))}
@@ -110,7 +115,7 @@ export function BillingDocView({
       </dl>
 
       {(doc.notes || (isInvoice && hasBank)) && (
-        <section className="mt-10 grid gap-6 border-t border-neutral-200 pt-6 sm:grid-cols-2">
+        <section className="mt-10 grid grid-cols-1 gap-6 border-t border-neutral-200 pt-6 tablet:grid-cols-2">
           {isInvoice && hasBank && (
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Banking details</p>

@@ -45,7 +45,7 @@ export function TaskList({
                   startTransition(() => toggleTask(projectId, t.id, done));
                 }}
               />
-              <span className={`flex-1 ${t.done ? "text-neutral-400 line-through" : ""}`}>{t.title}</span>
+              <span className={`min-w-0 flex-1 ${t.done ? "text-neutral-400 line-through" : ""}`}>{t.title}</span>
               {t.due_date && !t.done && (
                 <span className={`text-xs ${t.due_date < today ? "font-medium text-red-600" : "text-neutral-400"}`}>
                   {new Intl.DateTimeFormat("en-ZA", { day: "numeric", month: "short" }).format(
@@ -59,7 +59,7 @@ export function TaskList({
                   setItems((xs) => xs.filter((x) => x.id !== t.id));
                   startTransition(() => deleteTask(projectId, t.id));
                 }}
-                className="rounded p-0.5 text-neutral-300 opacity-0 hover:text-red-600 focus:opacity-100 group-hover:opacity-100"
+                className="rounded p-0.5 text-neutral-300 opacity-0 hover:text-red-600 [@media(hover:none)]:opacity-100 focus:opacity-100 group-hover:opacity-100"
                 aria-label={`Delete task ${t.title}`}
               >
                 <X className="h-3.5 w-3.5" />
@@ -72,7 +72,7 @@ export function TaskList({
         <input
           name="title"
           placeholder="+ Add task"
-          className="flex-1 rounded border border-transparent bg-transparent px-1 py-0.5 text-sm placeholder:text-neutral-400 hover:border-neutral-200 focus:border-neutral-300 focus:bg-white focus:outline-none"
+          className="min-w-0 flex-1 rounded border border-transparent bg-transparent px-1 py-0.5 text-sm placeholder:text-neutral-400 hover:border-neutral-200 focus:border-neutral-300 focus:bg-white focus:outline-none"
           aria-label="New task"
         />
       </ActionForm>

@@ -89,3 +89,18 @@
     --shadow: #00000020;
   }
 }
+
+/* iOS zooms the page when a focused field's text is smaller than 16px */
+@media (max-width: 639px), (pointer: coarse) {
+  .admin-shell input,
+  .admin-shell select,
+  .admin-shell textarea {
+    font-size: 16px;
+  }
+  /* the larger text would be clipped by the padding of the shorter fields */
+  .admin-shell input,
+  .admin-shell select {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}

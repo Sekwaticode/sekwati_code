@@ -44,8 +44,8 @@ export function RecurringForm({
 
   return (
     <form action={formAction} className="space-y-6">
-      <section className="grid gap-4 rounded-xl border border-neutral-200 bg-white p-6 sm:grid-cols-2">
-        <div className="space-y-1.5 sm:col-span-2">
+      <section className="grid grid-cols-1 gap-4 rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6 tablet:grid-cols-2">
+        <div className="space-y-1.5 tablet:col-span-2">
           <Label htmlFor="title">Name *</Label>
           <Input id="title" name="title" required maxLength={200} defaultValue={defaults.title} placeholder="e.g. Monthly hosting & maintenance" />
         </div>
@@ -72,7 +72,7 @@ export function RecurringForm({
           <Label htmlFor="end_date">Stop after (optional)</Label>
           <Input id="end_date" name="end_date" type="date" defaultValue={defaults.end_date ?? ""} />
         </div>
-        <div className="space-y-2 sm:col-span-2">
+        <div className="space-y-2 tablet:col-span-2">
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="auto_send" defaultChecked={defaults.auto_send} className="h-4 w-4" />
             Send automatically (marks as sent and emails the client). Otherwise invoices are created as drafts for you to
@@ -90,7 +90,7 @@ export function RecurringForm({
 
       <LineItemsEditor initialItems={defaults.items} initialVat={defaults.vat_rate} initialDiscount={defaults.discount} />
 
-      <section className="space-y-1.5 rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="space-y-1.5 rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <Label htmlFor="notes">Notes (shown on each invoice)</Label>
         <Textarea id="notes" name="notes" rows={3} defaultValue={defaults.notes ?? ""} />
       </section>

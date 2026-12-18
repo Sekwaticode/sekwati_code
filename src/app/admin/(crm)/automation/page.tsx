@@ -49,7 +49,7 @@ export default async function AutomationPage() {
         </p>
       </div>
 
-      <section className="rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <h2 className="font-medium">Setup checklist</h2>
         <ul className="mt-3 space-y-2 text-sm">
           {checks.map(([label, ok, hint]) => (
@@ -74,7 +74,7 @@ export default async function AutomationPage() {
 
       <AutomationSettingsForm settings={settings as AutomationSettings} templates={templates ?? []} />
 
-      <section className="rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <h2 className="font-medium">Recent daily runs</h2>
         <ul className="mt-3 divide-y divide-neutral-100 text-sm">
           {(runs ?? []).map((r) => {
@@ -95,7 +95,7 @@ export default async function AutomationPage() {
         </ul>
       </section>
 
-      <section className="rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <h2 className="font-medium">Email log</h2>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-left text-sm">
@@ -121,7 +121,7 @@ export default async function AutomationPage() {
                       value={e.status === "sent" ? "approved" : e.status === "failed" ? "urgent" : "pending"}
                       labels={{ approved: "Sent", urgent: "Failed", pending: "Skipped" }}
                     />
-                    {e.error && <span className="block max-w-[220px] text-xs text-neutral-500">{e.error}</span>}
+                    {e.error && <span className="block min-w-[160px] max-w-[220px] text-xs text-neutral-500">{e.error}</span>}
                   </td>
                 </tr>
               ))}

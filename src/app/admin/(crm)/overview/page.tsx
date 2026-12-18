@@ -123,7 +123,7 @@ export default async function CrmOverview() {
         </section>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2 lg:grid-cols-4">
         <Stat label="Open leads" value={String(openLeads.length)} href="/admin/pipeline" />
         <Stat label="Pipeline value" value={formatMoney(openValue)} href="/admin/pipeline" />
         <Stat label="Clients" value={String(clients.length)} href="/admin/contacts?kind=client" />
@@ -134,14 +134,14 @@ export default async function CrmOverview() {
         />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
           <h2 className="font-medium">Follow-ups this week</h2>
           <div className="mt-3">
             <FollowUpList items={followUps} showContact />
           </div>
         </section>
-        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+        <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
           <h2 className="font-medium">Tasks due this week</h2>
           <ul className="mt-3 divide-y divide-neutral-100">
             {dueTasks.map((t) => (
@@ -163,7 +163,7 @@ export default async function CrmOverview() {
         </section>
       </div>
 
-      <section className="rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <h2 className="font-medium">Leads by status</h2>
         <div className="mt-4 flex flex-wrap gap-3">
           {LEAD_STATUSES.map((s) => (
@@ -179,7 +179,7 @@ export default async function CrmOverview() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <h2 className="font-medium">Recently added</h2>
         {recent && recent.length > 0 ? (
           <ul className="mt-3 divide-y divide-neutral-100">
@@ -191,7 +191,7 @@ export default async function CrmOverview() {
                 </Link>
                 <span className="flex items-center gap-3 text-neutral-500">
                   <StatusBadge status={c.status} />
-                  <span className="hidden sm:inline">{formatDate(c.created_at)}</span>
+                  <span className="hidden tablet:inline">{formatDate(c.created_at)}</span>
                 </span>
               </li>
             ))}

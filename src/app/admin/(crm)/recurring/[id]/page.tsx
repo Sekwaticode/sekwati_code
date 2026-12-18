@@ -33,7 +33,7 @@ export default async function RecurringDetailPage({ params }: { params: { id: st
         ← All recurring invoices
       </Link>
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+        <div className="min-w-0">
           <h1 className="text-2xl font-semibold">{r.title}</h1>
           {r.contacts && (
             <Link href={`/admin/contacts/${r.contacts.id}`} className="text-neutral-500 hover:underline">
@@ -41,7 +41,7 @@ export default async function RecurringDetailPage({ params }: { params: { id: st
             </Link>
           )}
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <form action={generateNow.bind(null, r.id)}>
             <Button type="submit" variant="outline" size="sm">
               Create an invoice now
@@ -57,7 +57,7 @@ export default async function RecurringDetailPage({ params }: { params: { id: st
 
       <RecurringForm action={updateRecurring.bind(null, r.id)} defaults={r} submitText="Save changes" />
 
-      <section className="rounded-xl border border-neutral-200 bg-white p-6">
+      <section className="rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
         <h2 className="font-medium">Invoices created</h2>
         <ul className="mt-3 divide-y divide-neutral-100">
           {(invoices ?? []).map((inv) => (

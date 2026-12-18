@@ -47,10 +47,10 @@ export function ProjectForm({
     project && project.service_type === serviceType ? readDetails(project.details) : {};
 
   return (
-    <form action={formAction} className="space-y-6 rounded-xl border border-neutral-200 bg-white p-6">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form action={formAction} className="space-y-6 rounded-xl border border-neutral-200 bg-white p-4 tablet:p-6">
+      <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
         {contacts && (
-          <div className="space-y-1.5 sm:col-span-2">
+          <div className="space-y-1.5 tablet:col-span-2">
             <Label htmlFor="contact_id">Client *</Label>
             <select
               id="contact_id"
@@ -72,7 +72,7 @@ export function ProjectForm({
             </select>
           </div>
         )}
-        <div className="space-y-1.5 sm:col-span-2">
+        <div className="space-y-1.5 tablet:col-span-2">
           <Label htmlFor="name">Project name *</Label>
           <Input id="name" name="name" required maxLength={200} defaultValue={project?.name} placeholder="e.g. Business website" />
         </div>
@@ -114,15 +114,15 @@ export function ProjectForm({
       {fields.length > 0 && (
         <fieldset className="space-y-4 rounded-lg border border-neutral-200 bg-neutral-50 p-4">
           <legend className="px-1 text-sm font-medium">{SERVICES[serviceType].label} details</legend>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
             {fields.map((f) => {
               const id = `detail_${f.key}`;
               if (f.kind === "list" && f.options) {
                 const chosen = detailList(details, f.key);
                 return (
-                  <div key={`${serviceType}-${f.key}`} className="space-y-2 sm:col-span-2">
+                  <div key={`${serviceType}-${f.key}`} className="space-y-2 tablet:col-span-2">
                     <p className="text-sm font-medium">{f.label}</p>
-                    <div className="grid gap-2 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-2 tablet:grid-cols-2">
                       {f.options.map((o) => (
                         <label key={o} className="flex items-center gap-2 text-sm">
                           <input
@@ -140,7 +140,7 @@ export function ProjectForm({
                 );
               }
               return (
-                <div key={`${serviceType}-${f.key}`} className={`space-y-1.5 ${f.kind === "list" ? "sm:col-span-2" : ""}`}>
+                <div key={`${serviceType}-${f.key}`} className={`space-y-1.5 ${f.kind === "list" ? "tablet:col-span-2" : ""}`}>
                   <Label htmlFor={id}>
                     {f.label}
                     {f.kind === "list" && <span className="font-normal text-neutral-500"> (comma-separated)</span>}
