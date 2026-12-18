@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { selectClass } from "./styles";
@@ -21,12 +21,24 @@ export type OutreachLead = {
 
 const PAGE = 60;
 const fmtNum = (m: string) => m.replace(/^(\d{3})(\d{3})(\d{4})$/, "$1\u00a0$2\u00a0$3");
+// Numbers are South African (0…) unless stored with their country code (+…)
+const waNumber = (m: string) => (m.startsWith("+") ? "" : "27") + m.replace(/\D/g, "").replace(/^0/, "");
 const waLink = (l: OutreachLead) =>
-  `https://wa.me/27${l.mobile.replace(/\D/g, "").replace(/^0/, "")}?text=${encodeURIComponent(l.message)}`;
+  `https://wa.me/${waNumber(l.mobile)}?text=${encodeURIComponent(l.message)}`;
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-ZA", { day: "numeric", month: "short" });
 
 export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
   const [leads, setLeads] = useState(initial);
+
+  // Show leads added by an import, keeping unsaved changes to the ones already here
+  useEffect(() => {
+    setLeads((all) => {
+      const have = new Set(all.map((l) => l.id));
+      const added = initial.filter((l) => !have.has(l.id));
+      return added.length ? [...added, ...all] : all;
+    });
+  }, [initial]);
+
   const [q, setQ] = useState("");
   const [mode, setMode] = useState<"todo" | "opened" | "all">("todo");
   const [shown, setShown] = useState(PAGE);
@@ -246,7 +258,7 @@ export function OutreachList({ leads: initial }: { leads: OutreachLead[] }) {
   );
 }
 
-export function ImportLeadsButton({ missing }: { missing: number }) {
+export function ImportLeadsButton({ list, missing }: { list: string; missing: number }) {
   const [pending, startTransition] = useTransition();
   const [msg, setMsg] = useState<{ text: string; error?: boolean } | null>(null);
   return (
@@ -256,7 +268,7 @@ export function ImportLeadsButton({ missing }: { missing: number }) {
         disabled={pending}
         onClick={() =>
           startTransition(async () => {
-            const res = await importLeads();
+            const res = await importLeads(list);
             setMsg(res.error ? { text: res.error, error: true } : { text: res.ok ?? "Done." });
           })
         }

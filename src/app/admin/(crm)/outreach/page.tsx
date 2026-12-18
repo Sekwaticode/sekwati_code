@@ -1,44 +1,55 @@
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { ImportLeadsButton, OutreachList, type OutreachLead } from "@/components/admin/outreach-list";
-import debtCounsellors from "@/data/outreach/debt-counsellors.json";
+import { OUTREACH_LISTS } from "@/lib/outreach-lists";
+import { OutreachError } from "@/components/admin/outreach-error";
 
+/** Choose a lead list; the leads themselves are on /admin/outreach/[list]. */
 export default async function OutreachPage() {
   const supabase = createClient();
-  const { data, error } = await supabase
-    .from("outreach_leads")
-    .select("id, name, practice, mobile, town, ncr_number, registered_on, message, contacted_at, contact_id")
-    .order("contacted_at", { ascending: false, nullsFirst: true })
-    .order("id", { ascending: false });
-  const leads = (data ?? []) as OutreachLead[];
-  const have = new Set(leads.map((l) => l.id));
-  const missing = (debtCounsellors as { id: string }[]).filter((l) => !have.has(l.id)).length;
+  const results = await Promise.all(
+    OUTREACH_LISTS.map(({ listName }) =>
+      supabase.from("outreach_leads").select("id, contacted_at").eq("list_name", listName)
+    )
+  );
+  const error = results.find((r) => r.error)?.error;
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-semibold tablet:text-2xl">WhatsApp outreach</h1>
-          <p className="max-w-2xl text-sm text-neutral-500">
-            NCR-registered debt counsellors. Press <strong>Open in WhatsApp</strong> to open the message ready to send:
-            the lead is saved as contacted straight away and added to Contacts and the Pipeline with a WhatsApp
-            activity.
-          </p>
-        </div>
-        {missing > 0 && !error && <ImportLeadsButton missing={missing} />}
+      <div>
+        <h1 className="text-xl font-semibold tablet:text-2xl">WhatsApp outreach</h1>
+        <p className="text-sm text-neutral-500">Choose a lead list to open.</p>
       </div>
 
-      {error ? (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          Couldn&apos;t load leads: {error.message}. Have you run <code className="break-all">supabase/migrations/0005_outreach.sql</code>{" "}
-          in Supabase?
-        </div>
-      ) : leads.length ? (
-        <OutreachList leads={leads} />
-      ) : (
-        <p className="rounded-xl border border-dashed border-neutral-300 bg-white p-8 text-center text-sm text-neutral-500">
-          No leads yet. Press <strong>Import</strong> above to load the debt counsellor list.
-        </p>
-      )}
+      {error && <OutreachError message={error.message} />}
+
+      <ul className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
+        {OUTREACH_LISTS.map((list, i) => {
+          const rows = results[i].data ?? [];
+          const have = new Set(rows.map((r) => r.id as string));
+          const contacted = rows.filter((r) => r.contacted_at).length;
+          const missing = list.seed.filter((l) => !have.has(l.id)).length;
+          return (
+            <li key={list.slug}>
+              <Link
+                href={`/admin/outreach/${list.slug}`}
+                className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-5 hover:border-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <h2 className="text-lg font-semibold">{list.title}</h2>
+                <p className="mt-1 text-sm text-neutral-500">{list.description}</p>
+                {!error && (
+                  <p className="mt-4 text-sm tabular-nums text-neutral-700">
+                    {rows.length > 0 && `${rows.length} leads · ${contacted} contacted · ${rows.length - contacted} still to go`}
+                    {missing > 0 && (
+                      <span className="block font-medium text-amber-700">{missing} ready to import</span>
+                    )}
+                  </p>
+                )}
+                <span className="mt-auto pt-4 text-sm font-medium">Open list →</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

@@ -2,43 +2,30 @@
 
 import { revalidatePath } from "next/cache";
 import { requireStaff } from "@/lib/auth";
-import debtCounsellors from "@/data/outreach/debt-counsellors.json";
-
-type SeedLead = {
-  id: string;
-  name: string;
-  practice: string | null;
-  mobile: string;
-  town: string | null;
-  ncr_number: string | null;
-  registered_on: string | null;
-  message: string;
-  contacted: boolean;
-};
-
-const LIST_NAME = "Debt counsellors (NCR)";
+import { findOutreachList } from "@/lib/outreach-lists";
 
 function refresh() {
-  revalidatePath("/admin/outreach");
+  revalidatePath("/admin/outreach", "layout"); // the chooser and every list
   revalidatePath("/admin/contacts");
   revalidatePath("/admin/pipeline");
   revalidatePath("/admin");
 }
 
-/** Loads the bundled lead list into Supabase. Leads already there are left untouched. */
-export async function importLeads(): Promise<{ error?: string; ok?: string }> {
+/** Loads one bundled lead list into Supabase. Leads already there are left untouched. */
+export async function importLeads(slug: string): Promise<{ error?: string; ok?: string }> {
   const supabase = await requireStaff();
-  const seed = debtCounsellors as SeedLead[];
+  const list = findOutreachList(slug);
+  if (!list) return { error: "Unknown lead list." };
 
-  const { data: existing, error: readError } = await supabase.from("outreach_leads").select("id");
+  const { data: existing, error: readError } = await supabase.from("outreach_leads").select("id").eq("list_name", list.listName);
   if (readError) return { error: readError.message };
   const have = new Set((existing ?? []).map((r) => r.id as string));
-  const fresh = seed.filter((l) => !have.has(l.id));
+  const fresh = list.seed.filter((l) => !have.has(l.id));
   if (!fresh.length) return { ok: "All leads are already imported." };
 
   for (let i = 0; i < fresh.length; i += 100) {
     const { error } = await supabase.from("outreach_leads").upsert(
-      fresh.slice(i, i + 100).map(({ contacted: _c, ...l }) => ({ ...l, list_name: LIST_NAME })),
+      fresh.slice(i, i + 100).map(({ contacted: _c, ...l }) => ({ ...l, list_name: list.listName })),
       { onConflict: "id", ignoreDuplicates: true }
     );
     if (error) return { error: error.message };
@@ -75,6 +62,6 @@ export async function unmarkLeadContacted(id: string): Promise<{ error?: string 
     .update({ contacted_at: null, contacted_by: null })
     .eq("id", String(id).slice(0, 100));
   if (error) return { error: error.message };
-  revalidatePath("/admin/outreach");
+  revalidatePath("/admin/outreach", "layout");
   return {};
 }
