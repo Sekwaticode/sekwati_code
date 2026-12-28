@@ -13,9 +13,19 @@ const dmSans = localFont({
 });
 
 export const metadata: Metadata = {
+  // Makes the link preview image an absolute URL, which X, WhatsApp, etc. require
+  metadataBase: new URL("https://sekwaticode.com"),
   title: "Sekwaticode | Web Development for Businesses",
   description:
     "Web Solution Service for landing pages, websites, e-commerce sites and application development",
+  // Link previews. The image is opengraph-image.png in this folder; each page's own
+  // title and description are used, so don't set them here.
+  openGraph: {
+    type: "website",
+    siteName: "Sekwaticode",
+    locale: "en_ZA",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
